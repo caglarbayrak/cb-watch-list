@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b0f19" />
+  <meta name="theme-color" content="#070a12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>CB Watch List</title>
@@ -11,25 +11,27 @@
   <style>
     * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
     body {
-      background-color: #0b0f19;
-      color: #f1f5f9;
+      background: radial-gradient(circle at top, #111827 0%, #070a12 60%);
+      background-color: #070a12;
+      color: #f8fafc;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .glass { background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   </style>
 </head>
 <body class="min-h-screen pb-24 selection:bg-amber-500 selection:text-slate-950">
 
   <!-- LOGIN SCREEN -->
-  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-slate-900/95 border border-slate-800 rounded-3xl p-7 text-center shadow-2xl">
-      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-3xl">🎬</div>
-      <h1 class="text-2xl font-bold text-white tracking-tight mb-2">CB Watch List</h1>
-      <p class="text-sm text-slate-400 mb-7 leading-relaxed">Kişisel dizi &amp; film arşivin. Tüm cihazlarında anlık bulut senkronizasyonu için Google hesabınla giriş yap.</p>
-      <button id="btn-google-login" class="w-full py-3.5 px-4 bg-white hover:bg-slate-100 active:scale-[0.99] text-slate-900 font-semibold rounded-2xl flex items-center justify-center gap-3 shadow-lg transition">
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-5">
+    <div class="w-full max-w-sm glass border border-slate-800/90 rounded-3xl p-8 text-center shadow-2xl">
+      <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-amber-400/20 to-orange-500/10 border border-amber-400/30 flex items-center justify-center text-3xl shadow-inner">🎬</div>
+      <h1 class="text-2xl font-extrabold tracking-tight text-white mb-2">CB Watch List</h1>
+      <p class="text-sm text-slate-400 mb-7 leading-relaxed">Dizi ve film arşivini tüm cihazlarında anlık bulut senkronizasyonu ile yönet.</p>
+      <button id="btn-google-login" class="w-full py-3.5 px-4 bg-white hover:bg-slate-100 active:scale-[0.98] text-slate-900 font-bold rounded-2xl flex items-center justify-center gap-3 shadow-lg transition">
         <svg class="w-5 h-5" viewBox="0 0 24 24">
           <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
           <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
@@ -43,113 +45,125 @@
   </div>
 
   <!-- MAIN APP -->
-  <div id="app-screen" class="hidden max-w-2xl mx-auto">
-    <!-- HEADER -->
-    <header class="sticky top-0 z-20 bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800/80 px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg">🎬</div>
+  <div id="app-screen" class="hidden max-w-3xl mx-auto">
+    <!-- TOP HEADER -->
+    <header class="sticky top-0 z-20 glass border-b border-slate-800/80 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-lg">🎬</div>
         <div>
-          <h1 class="text-base font-bold text-white leading-tight">CB Watch List</h1>
-          <div class="flex items-center gap-1.5 text-[11px] text-emerald-400">
+          <h1 class="text-base font-extrabold text-white tracking-tight leading-none">CB Watch List</h1>
+          <div class="flex items-center gap-1.5 text-[11px] text-emerald-400 mt-1">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="sync-status">Bulut Aktif</span>
+            <span id="sync-status">Bulut Senkron</span>
           </div>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <span id="user-name" class="text-xs text-slate-400 hidden sm:inline"></span>
-        <button id="btn-logout" class="text-xs px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Çıkış</button>
+        <span id="user-name" class="text-xs font-medium text-slate-400 hidden sm:inline"></span>
+        <button id="btn-view-toggle" title="Görünüm Değiştir" class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs text-slate-200 transition">⊞</button>
+        <button id="btn-logout" class="text-xs px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-rose-950/80 hover:text-rose-300 text-slate-300 transition">Çıkış</button>
       </div>
     </header>
 
     <!-- TAB 1: LISTEM -->
     <main id="tab-list" class="p-4 space-y-4">
+      <!-- Status Filter Pills -->
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button data-filter="all" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500 text-slate-950">Tümü (<span id="count-all">0</span>)</button>
-        <button data-filter="watching" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300">İzleniyor (<span id="count-watching">0</span>)</button>
-        <button data-filter="planned" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300">İzlenecek (<span id="count-planned">0</span>)</button>
-        <button data-filter="completed" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300">Tamamlandı (<span id="count-completed">0</span>)</button>
-        <button data-filter="dropped" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300">Bırakıldı (<span id="count-dropped">0</span>)</button>
+        <button data-filter="all" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-slate-950 shadow-sm">Tümü (<span id="count-all">0</span>)</button>
+        <button data-filter="watching" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-900 border border-slate-800 text-slate-300">İzleniyor (<span id="count-watching">0</span>)</button>
+        <button data-filter="planned" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-900 border border-slate-800 text-slate-300">İzlenecek (<span id="count-planned">0</span>)</button>
+        <button data-filter="completed" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-900 border border-slate-800 text-slate-300">Tamamlandı (<span id="count-completed">0</span>)</button>
+        <button data-filter="dropped" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-900 border border-slate-800 text-slate-300">Bırakıldı (<span id="count-dropped">0</span>)</button>
       </div>
 
+      <!-- Search, Type & Sort -->
       <div class="flex gap-2">
-        <input id="list-search" type="text" placeholder="Listemde ara..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
-        <select id="type-filter" class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 focus:outline-none focus:border-amber-500">
+        <div class="relative flex-1">
+          <input id="list-search" type="text" placeholder="Listemde ara..." class="w-full pl-3.5 pr-8 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+          <button id="btn-clear-search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white text-xs">✕</button>
+        </div>
+        <select id="type-filter" class="px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-amber-500">
           <option value="all">Tümü</option>
           <option value="tv">Dizi</option>
           <option value="movie">Film</option>
         </select>
-        <select id="sort-filter" class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 focus:outline-none focus:border-amber-500">
+        <select id="sort-filter" class="px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-amber-500">
           <option value="recent">Son Güncel</option>
-          <option value="rating">Puan (Yüksek)</option>
-          <option value="title">İsim (A-Z)</option>
+          <option value="rating">Puanım</option>
+          <option value="tmdb">TMDB Puanı</option>
+          <option value="title">A - Z</option>
         </select>
       </div>
 
-      <div id="watchlist-container" class="space-y-3"></div>
+      <!-- Watchlist Container -->
+      <div id="watchlist-container"></div>
     </main>
 
     <!-- TAB 2: KESFET -->
     <main id="tab-discover" class="hidden p-4 space-y-4">
       <div class="flex gap-2">
-        <input id="tmdb-query" type="text" placeholder="Dizi veya film adı yaz (TMDB)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
-        <button id="btn-tmdb-search" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition">Ara</button>
+        <input id="tmdb-query" type="text" placeholder="Dizi veya film adı yaz (TMDB)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+        <button id="btn-tmdb-search" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-slate-950 font-bold text-sm transition">Ara</button>
       </div>
-      <div class="flex items-center justify-between text-xs text-slate-400">
-        <span>TMDB üzerinden arayıp tek dokunuşla listene ekleyebilirsin.</span>
-        <button id="btn-tmdb-trending" class="text-amber-400 hover:underline font-medium">Haftanın Trendleri</button>
+
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button data-feed="trending" class="feed-btn shrink-0 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-amber-300">🔥 Haftanın Trendleri</button>
+        <button data-feed="popular_tv" class="feed-btn shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:bg-slate-800 text-xs font-medium text-slate-300">📺 Popüler Diziler</button>
+        <button data-feed="popular_movie" class="feed-btn shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:bg-slate-800 text-xs font-medium text-slate-300">🎞️ Popüler Filmler</button>
+        <button data-feed="top_rated" class="feed-btn shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:bg-slate-800 text-xs font-medium text-slate-300">⭐ En Yüksek Puanlılar</button>
       </div>
+
       <div id="tmdb-results" class="space-y-3"></div>
     </main>
 
     <!-- TAB 3: ISTATISTIKLER -->
     <main id="tab-stats" class="hidden p-4 space-y-4">
-      <div class="grid grid-cols-2 gap-3">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-          <div class="text-xs text-slate-400 mb-1">Toplam Yapım</div>
-          <div id="stat-total" class="text-2xl font-bold text-white">0</div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+          <div class="text-[11px] text-slate-400 mb-1">Toplam Yapım</div>
+          <div id="stat-total" class="text-2xl font-extrabold text-white">0</div>
           <div id="stat-breakdown" class="text-[11px] text-slate-500 mt-1">0 Dizi • 0 Film</div>
         </div>
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-          <div class="text-xs text-slate-400 mb-1">Ortalama Puanım</div>
-          <div id="stat-avg-rating" class="text-2xl font-bold text-amber-400">0.0 ★</div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+          <div class="text-[11px] text-slate-400 mb-1">Ortalama Puanım</div>
+          <div id="stat-avg-rating" class="text-2xl font-extrabold text-amber-400">0.0 ★</div>
           <div id="stat-rated-count" class="text-[11px] text-slate-500 mt-1">0 yapım puanlandı</div>
         </div>
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-          <div class="text-xs text-slate-400 mb-1">Tamamlanma Oranı</div>
-          <div id="stat-completion" class="text-2xl font-bold text-emerald-400">%0</div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+          <div class="text-[11px] text-slate-400 mb-1">Tamamlanma</div>
+          <div id="stat-completion" class="text-2xl font-extrabold text-emerald-400">%0</div>
           <div id="stat-completed-sub" class="text-[11px] text-slate-500 mt-1">0 tamamlandı</div>
         </div>
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-          <div class="text-xs text-slate-400 mb-1">İzlenen Dizi Bölümü</div>
-          <div id="stat-episodes" class="text-2xl font-bold text-sky-400">0</div>
-          <div id="stat-episodes-sub" class="text-[11px] text-slate-500 mt-1">Kayıtlı ilerleme toplamı</div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+          <div class="text-[11px] text-slate-400 mb-1">İzlenen Bölüm</div>
+          <div id="stat-episodes" class="text-2xl font-extrabold text-sky-400">0</div>
+          <div class="text-[11px] text-slate-500 mt-1">Dizi ilerlemesi</div>
         </div>
       </div>
 
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h2 class="text-sm font-semibold text-white">Durum Dağılımı</h2>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h2 class="text-sm font-bold text-white">Durum Dağılımı</h2>
         <div id="stat-bars" class="space-y-2.5 text-xs"></div>
       </div>
 
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h2 class="text-sm font-semibold text-white">En Yüksek Puan Verdiklerim</h2>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h2 class="text-sm font-bold text-white">Favorilerim (En Yüksek Puanlılar)</h2>
         <div id="stat-top-rated" class="space-y-2 text-xs text-slate-300"></div>
       </div>
     </main>
 
     <!-- TAB 4: AYARLAR -->
     <main id="tab-settings" class="hidden p-4 space-y-4">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h2 class="text-sm font-semibold text-white">TMDB API Anahtarı</h2>
-        <p class="text-xs text-slate-400 leading-relaxed">32 haneli kişisel TMDB API anahtarını bir kez kaydettiğinde bulut hesabına yazılır ve tüm cihazlarında otomatik çalışır.</p>
-        <input id="input-tmdb-key" type="text" placeholder="32 haneli API anahtarını yapıştır..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-500" />
-        <button id="btn-save-tmdb" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition">Kaydet</button>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h2 class="text-sm font-bold text-white">TMDB API Anahtarı</h2>
+        <p class="text-xs text-slate-400 leading-relaxed">32 haneli kişisel TMDB API anahtarını bir kez kaydettiğinde bulut hesabına yazılır ve tüm cihazlarında otomatik yüklenir.</p>
+        <input id="input-tmdb-key" type="text" placeholder="32 haneli API anahtarını buraya yapıştır..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-500" />
+        <button id="btn-save-tmdb" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">Kaydet</button>
         <div id="settings-msg" class="hidden text-xs text-emerald-400"></div>
       </div>
 
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h2 class="text-sm font-semibold text-white">Manuel Kayıt Ekle</h2>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h2 class="text-sm font-bold text-white">Manuel Kayıt Ekle</h2>
         <input id="manual-title" type="text" placeholder="Dizi veya film adı..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white" />
         <div class="grid grid-cols-2 gap-2">
           <select id="manual-type" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white">
@@ -162,14 +176,14 @@
             <option value="completed">Tamamlandı</option>
           </select>
         </div>
-        <button id="btn-add-manual" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-medium text-sm transition">Listeye Ekle</button>
+        <button id="btn-add-manual" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition">Listeye Ekle</button>
       </div>
 
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h2 class="text-sm font-semibold text-white">Yedekleme (JSON)</h2>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <h2 class="text-sm font-bold text-white">Arşiv Yedekleme (JSON)</h2>
         <div class="grid grid-cols-2 gap-2">
-          <button id="btn-export-json" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200">Yedeği İndir</button>
-          <label class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 text-center cursor-pointer">
+          <button id="btn-export-json" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200">Yedeği İndir</button>
+          <label class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 text-center cursor-pointer">
             Yedekten Yükle
             <input id="input-import-json" type="file" accept=".json" class="hidden" />
           </label>
@@ -179,59 +193,64 @@
 
     <!-- DETAIL / EDIT MODAL -->
     <div id="detail-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="w-full max-w-lg bg-slate-900 border border-slate-800 rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
-        <div class="flex items-start justify-between gap-3">
-          <div class="flex gap-3">
+      <div class="w-full max-w-lg bg-slate-900 border border-slate-800 rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+        <!-- Backdrop Banner -->
+        <div id="modal-banner" class="relative h-36 bg-slate-800 bg-cover bg-center shrink-0">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
+          <button id="btn-close-modal" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 text-slate-200 hover:text-white flex items-center justify-center text-sm">✕</button>
+        </div>
+
+        <div class="p-5 -mt-12 relative space-y-4 overflow-y-auto">
+          <div class="flex items-end gap-3.5">
             <div id="modal-poster-wrap"></div>
-            <div>
-              <h3 id="modal-title" class="text-base font-bold text-white"></h3>
+            <div class="flex-1 min-w-0 pb-1">
+              <h3 id="modal-title" class="text-lg font-extrabold text-white leading-snug"></h3>
               <p id="modal-meta" class="text-xs text-slate-400 mt-0.5"></p>
-              <div id="modal-stars" class="flex gap-1.5 mt-2.5"></div>
+              <div id="modal-stars" class="flex gap-1.5 mt-2"></div>
             </div>
           </div>
-          <button id="btn-close-modal" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">✕</button>
-        </div>
 
-        <p id="modal-overview" class="text-xs text-slate-300 leading-relaxed"></p>
+          <p id="modal-overview" class="text-xs text-slate-300 leading-relaxed"></p>
 
-        <div class="grid grid-cols-2 gap-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">İzleme Durumu</label>
+              <select id="modal-status" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white">
+                <option value="watching">İzleniyor</option>
+                <option value="planned">İzlenecek</option>
+                <option value="completed">Tamamlandı</option>
+                <option value="dropped">Bırakıldı</option>
+              </select>
+            </div>
+            <div id="modal-tv-fields" class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Sezon</label>
+                <input id="modal-season" type="number" min="1" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Bölüm</label>
+                <input id="modal-episode" type="number" min="1" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white" />
+              </div>
+            </div>
+          </div>
+
           <div>
-            <label class="block text-[11px] text-slate-400 mb-1">Durum</label>
-            <select id="modal-status" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white">
-              <option value="watching">İzleniyor</option>
-              <option value="planned">İzlenecek</option>
-              <option value="completed">Tamamlandı</option>
-              <option value="dropped">Bırakıldı</option>
-            </select>
+            <label class="block text-[11px] text-slate-400 mb-1">Kişisel Notum</label>
+            <textarea id="modal-note" rows="2" placeholder="Bölüm notu, tavsiye eden kişi veya yorumun..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-amber-500"></textarea>
           </div>
-          <div id="modal-tv-fields" class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Sezon</label>
-              <input id="modal-season" type="number" min="1" class="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Bölüm</label>
-              <input id="modal-episode" type="number" min="1" class="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white" />
-            </div>
+
+          <div class="flex gap-2 pt-1">
+            <button id="btn-modal-delete" class="px-4 py-2.5 rounded-xl bg-rose-950/80 border border-rose-800/70 text-rose-300 text-xs font-bold">Sil</button>
+            <button id="btn-modal-save" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">Kaydet</button>
           </div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] text-slate-400 mb-1">Kişisel Notum</label>
-          <textarea id="modal-note" rows="2" placeholder="Kısa not ekleyebilirsin..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-amber-500"></textarea>
-        </div>
-
-        <div class="flex gap-2 pt-1">
-          <button id="btn-modal-delete" class="px-4 py-2.5 rounded-xl bg-rose-950/70 border border-rose-800/70 text-rose-300 text-xs font-semibold">Sil</button>
-          <button id="btn-modal-save" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">Değişiklikleri Kaydet</button>
         </div>
       </div>
     </div>
 
     <!-- BOTTOM NAV -->
-    <nav class="fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800">
-      <div class="max-w-2xl mx-auto grid grid-cols-4">
-        <button data-tab="list" class="nav-btn py-2.5 flex flex-col items-center gap-1 text-amber-400 text-[11px] font-medium">
+    <nav class="fixed bottom-0 inset-x-0 z-30 glass border-t border-slate-800/90">
+      <div class="max-w-3xl mx-auto grid grid-cols-4">
+        <button data-tab="list" class="nav-btn py-2.5 flex flex-col items-center gap-1 text-amber-400 text-[11px] font-semibold">
           <span class="text-base">📋</span>
           <span>Listem</span>
         </button>
@@ -289,6 +308,7 @@
     let currentUser = null;
     let items = [];
     let currentFilter = "all";
+    let viewMode = "list"; // "list" | "grid"
     let tmdbApiKey = "";
     let unsubscribeItems = null;
     let activeModalItem = null;
@@ -357,6 +377,7 @@
       });
     });
 
+    // TAB NAVIGATION
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const target = btn.dataset.tab;
@@ -364,39 +385,64 @@
           document.getElementById("tab-" + t).classList.toggle("hidden", t !== target);
         });
         document.querySelectorAll(".nav-btn").forEach(b => {
-          b.classList.toggle("text-amber-400", b.dataset.tab === target);
-          b.classList.toggle("text-slate-400", b.dataset.tab !== target);
+          const active = b.dataset.tab === target;
+          b.classList.toggle("text-amber-400", active);
+          b.classList.toggle("font-semibold", active);
+          b.classList.toggle("text-slate-400", !active);
         });
         if (target === "stats") renderStats();
+        if (target === "discover" && tmdbApiKey && !document.getElementById("tmdb-results").innerHTML) {
+          loadDiscoverFeed("trending");
+        }
       });
     });
 
+    // VIEW TOGGLE (LIST / GRID)
+    document.getElementById("btn-view-toggle").addEventListener("click", () => {
+      viewMode = viewMode === "list" ? "grid" : "list";
+      document.getElementById("btn-view-toggle").textContent = viewMode === "list" ? "⊞" : "☰";
+      renderList();
+    });
+
+    // FILTERS & SEARCH
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         currentFilter = btn.dataset.filter;
         document.querySelectorAll(".filter-btn").forEach(b => {
           const active = b.dataset.filter === currentFilter;
           b.className = active
-            ? "filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500 text-slate-950"
-            : "filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300";
+            ? "filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-slate-950 shadow-sm"
+            : "filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-900 border border-slate-800 text-slate-300";
         });
         renderList();
       });
     });
 
-    document.getElementById("list-search").addEventListener("input", renderList);
+    const searchInput = document.getElementById("list-search");
+    const clearSearchBtn = document.getElementById("btn-clear-search");
+    searchInput.addEventListener("input", () => {
+      clearSearchBtn.classList.toggle("hidden", !searchInput.value);
+      renderList();
+    });
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      renderList();
+    });
+
     document.getElementById("type-filter").addEventListener("change", renderList);
     document.getElementById("sort-filter").addEventListener("change", renderList);
 
     function renderStarsInline(rating) {
       const r = Number(rating) || 0;
+      if (!r) return `<span class="text-[11px] text-slate-600">Puansız</span>`;
       return [1, 2, 3, 4, 5].map(n =>
         `<span class="${n <= r ? "text-amber-400" : "text-slate-700"} text-xs">★</span>`
       ).join("");
     }
 
     function renderList() {
-      const q = document.getElementById("list-search").value.trim().toLowerCase();
+      const q = searchInput.value.trim().toLowerCase();
       const typeVal = document.getElementById("type-filter").value;
       const sortVal = document.getElementById("sort-filter").value;
 
@@ -415,6 +461,8 @@
 
       if (sortVal === "rating") {
         filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+      } else if (sortVal === "tmdb") {
+        filtered.sort((a, b) => (Number(b.tmdbRating) || 0) - (Number(a.tmdbRating) || 0));
       } else if (sortVal === "title") {
         filtered.sort((a, b) => (a.title || "").localeCompare(b.title || "", "tr"));
       } else {
@@ -423,17 +471,42 @@
 
       const container = document.getElementById("watchlist-container");
       if (!filtered.length) {
-        container.innerHTML = `<div class="text-center py-14 text-sm text-slate-500">Bu görünümde kayıt bulunamadı. Keşfet sekmesinden dizi veya film ekleyebilirsin.</div>`;
+        container.className = "";
+        container.innerHTML = `<div class="text-center py-16 text-sm text-slate-500">Bu görünümde kayıt yok. <b>Keşfet</b> sekmesinden dizi veya film ekleyebilirsin.</div>`;
         return;
       }
 
       const statusLabels = {
-        watching: { text: "İzleniyor", cls: "bg-sky-500/15 text-sky-300" },
-        planned: { text: "İzlenecek", cls: "bg-amber-500/15 text-amber-300" },
-        completed: { text: "Tamamlandı", cls: "bg-emerald-500/15 text-emerald-300" },
-        dropped: { text: "Bırakıldı", cls: "bg-rose-500/15 text-rose-300" }
+        watching: { text: "İzleniyor", cls: "bg-sky-500/15 text-sky-300 border-sky-500/20" },
+        planned: { text: "İzlenecek", cls: "bg-amber-500/15 text-amber-300 border-amber-500/20" },
+        completed: { text: "Tamamlandı", cls: "bg-emerald-500/15 text-emerald-300 border-emerald-500/20" },
+        dropped: { text: "Bırakıldı", cls: "bg-rose-500/15 text-rose-300 border-rose-500/20" }
       };
 
+      if (viewMode === "grid") {
+        container.className = "grid grid-cols-3 sm:grid-cols-4 gap-3";
+        container.innerHTML = filtered.map(item => {
+          const st = statusLabels[item.status] || statusLabels.planned;
+          const img = item.poster
+            ? `<img src="https://image.tmdb.org/t/p/w342${item.poster}" class="w-full aspect-[2/3] object-cover" />`
+            : `<div class="w-full aspect-[2/3] bg-slate-800 flex items-center justify-center text-3xl">${item.type === "movie" ? "🎞️" : "📺"}</div>`;
+          return `
+            <div data-open-modal="${item.id}" class="group bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden cursor-pointer relative shadow">
+              ${img}
+              <span class="absolute top-1.5 left-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-black/75 text-amber-400">
+                ${item.rating ? "★ " + item.rating : (item.type === "tv" ? `S${item.season || 1}:B${item.episode || 1}` : "Film")}
+              </span>
+              <div class="p-2">
+                <h3 class="text-xs font-bold text-white truncate">${item.title}</h3>
+                <span class="inline-block mt-1 text-[10px] px-1.5 py-0.5 rounded border ${st.cls}">${st.text}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+        return;
+      }
+
+      container.className = "space-y-3";
       container.innerHTML = filtered.map(item => {
         const poster = item.poster
           ? `<img src="https://image.tmdb.org/t/p/w185${item.poster}" class="w-16 h-24 object-cover rounded-xl bg-slate-800 shrink-0" />`
@@ -441,12 +514,13 @@
         const st = statusLabels[item.status] || statusLabels.planned;
         const tvRow = item.type === "tv"
           ? `<div class="flex items-center gap-2 mt-2">
-              <span class="text-xs text-slate-400 font-medium">S${item.season || 1} • B${item.episode || 1}</span>
-              <button data-action="ep-plus" data-id="${item.id}" class="px-2.5 py-0.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-semibold">+1 Bölüm</button>
+              <span class="text-xs text-slate-300 font-semibold bg-slate-800/90 px-2 py-0.5 rounded-md">S${item.season || 1} • B${item.episode || 1}</span>
+              <button data-action="ep-plus" data-id="${item.id}" class="px-2.5 py-0.5 rounded-md bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-bold transition">+1 Bölüm</button>
+              <button data-action="s-plus" data-id="${item.id}" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition">+1 Sezon</button>
             </div>`
           : "";
         return `
-          <div data-open-modal="${item.id}" class="bg-slate-900/95 hover:bg-slate-900 border border-slate-800 rounded-2xl p-3 flex gap-3.5 items-start cursor-pointer transition">
+          <div data-open-modal="${item.id}" class="bg-slate-900/90 hover:bg-slate-900 border border-slate-800/90 rounded-2xl p-3 flex gap-3.5 items-start cursor-pointer transition shadow-sm">
             ${poster}
             <div class="flex-1 min-w-0">
               <div class="flex items-start justify-between gap-2">
@@ -455,8 +529,9 @@
               </div>
               <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
                 <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">${item.type === "movie" ? "Film" : "Dizi"}</span>
-                <span class="text-[11px] px-2 py-0.5 rounded-md ${st.cls}">${st.text}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-md border ${st.cls}">${st.text}</span>
                 ${item.year ? `<span class="text-[11px] text-slate-500">${item.year}</span>` : ""}
+                ${item.tmdbRating ? `<span class="text-[11px] text-amber-400/80">TMDB ${item.tmdbRating}</span>` : ""}
               </div>
               ${tvRow}
               ${item.note ? `<p class="text-[11px] text-slate-400 mt-1.5 truncate">📝 ${item.note}</p>` : ""}
@@ -466,18 +541,30 @@
       }).join("");
     }
 
+    // QUICK ACTIONS ON CARDS
     document.getElementById("watchlist-container").addEventListener("click", async (e) => {
-      const epBtn = e.target.closest("[data-action='ep-plus']");
-      if (epBtn && currentUser) {
+      const actionBtn = e.target.closest("[data-action]");
+      if (actionBtn && currentUser) {
         e.stopPropagation();
-        const id = epBtn.dataset.id;
+        const id = actionBtn.dataset.id;
         const item = items.find(i => i.id === id);
         if (!item) return;
-        await setDoc(doc(db, "users", currentUser.uid, "watchlist", id), {
-          ...item,
-          episode: (item.episode || 1) + 1,
-          updatedAt: Date.now()
-        });
+        if (actionBtn.dataset.action === "ep-plus") {
+          await setDoc(doc(db, "users", currentUser.uid, "watchlist", id), {
+            ...item,
+            status: item.status === "planned" ? "watching" : item.status,
+            episode: (item.episode || 1) + 1,
+            updatedAt: Date.now()
+          });
+        } else if (actionBtn.dataset.action === "s-plus") {
+          await setDoc(doc(db, "users", currentUser.uid, "watchlist", id), {
+            ...item,
+            status: item.status === "planned" ? "watching" : item.status,
+            season: (item.season || 1) + 1,
+            episode: 1,
+            updatedAt: Date.now()
+          });
+        }
         return;
       }
 
@@ -488,6 +575,7 @@
       }
     });
 
+    // DETAIL MODAL
     function openModal(item) {
       activeModalItem = item;
       modalRating = item.rating || 0;
@@ -500,9 +588,14 @@
       document.getElementById("modal-note").value = item.note || "";
       document.getElementById("modal-tv-fields").classList.toggle("hidden", item.type !== "tv");
 
+      const banner = document.getElementById("modal-banner");
+      banner.style.backgroundImage = item.backdrop
+        ? `url(https://image.tmdb.org/t/p/w780${item.backdrop})`
+        : (item.poster ? `url(https://image.tmdb.org/t/p/w500${item.poster})` : "none");
+
       document.getElementById("modal-poster-wrap").innerHTML = item.poster
-        ? `<img src="https://image.tmdb.org/t/p/w185${item.poster}" class="w-16 h-24 object-cover rounded-xl bg-slate-800 shrink-0" />`
-        : `<div class="w-16 h-24 rounded-xl bg-slate-800 flex items-center justify-center text-2xl shrink-0">${item.type === "movie" ? "🎞️" : "📺"}</div>`;
+        ? `<img src="https://image.tmdb.org/t/p/w185${item.poster}" class="w-20 h-28 object-cover rounded-xl border border-slate-700 bg-slate-800 shadow-lg shrink-0" />`
+        : `<div class="w-20 h-28 rounded-xl border border-slate-700 bg-slate-800 flex items-center justify-center text-3xl shrink-0">${item.type === "movie" ? "🎞️" : "📺"}</div>`;
 
       renderModalStars();
       document.getElementById("detail-modal").classList.remove("hidden");
@@ -550,6 +643,7 @@
       activeModalItem = null;
     });
 
+    // STATISTICS
     function renderStats() {
       const total = items.length;
       const tvCount = items.filter(i => i.type === "tv").length;
@@ -590,24 +684,25 @@
         `;
       }).join("");
 
-      const topRated = [...rated].sort((a, b) => b.rating - a.rating).slice(0, 5);
+      const topRated = [...rated].sort((a, b) => b.rating - a.rating).slice(0, 6);
       document.getElementById("stat-top-rated").innerHTML = topRated.length
         ? topRated.map(i => `
             <div class="flex items-center justify-between py-1.5 border-b border-slate-800/80 last:border-none">
               <span class="truncate pr-2">${i.title}</span>
-              <span class="text-amber-400 font-semibold shrink-0">${"★".repeat(i.rating)}</span>
+              <span class="text-amber-400 font-bold shrink-0">${"★".repeat(i.rating)}</span>
             </div>
           `).join("")
         : `<div class="text-slate-500">Henüz puan verdiğin yapım yok. Kartlara dokunup yıldız verebilirsin.</div>`;
     }
 
-    async function fetchTmdb(url) {
+    // TMDB DISCOVER & FEEDS
+    async function fetchTmdb(url, forcedType = null) {
       const resultsDiv = document.getElementById("tmdb-results");
       if (!tmdbApiKey) {
         resultsDiv.innerHTML = `<div class="p-3.5 rounded-2xl bg-amber-950/60 border border-amber-800 text-xs text-amber-200">Önce sağ alttaki <b>Ayarlar</b> sekmesinden 32 haneli TMDB API anahtarını kaydetmelisin.</div>`;
         return;
       }
-      resultsDiv.innerHTML = `<div class="text-xs text-slate-400">Yükleniyor...</div>`;
+      resultsDiv.innerHTML = `<div class="text-xs text-slate-400 py-4 text-center">TMDB yükleniyor...</div>`;
       try {
         const res = await fetch(url);
         const data = await res.json();
@@ -615,9 +710,13 @@
           resultsDiv.innerHTML = `<div class="p-3.5 rounded-2xl bg-rose-950/60 border border-rose-800 text-xs text-rose-200">TMDB Hatası: ${data.status_message}</div>`;
           return;
         }
-        const list = (data.results || []).filter(r => r.media_type === "tv" || r.media_type === "movie").slice(0, 18);
+        const list = (data.results || [])
+          .map(r => ({ ...r, media_type: r.media_type || forcedType }))
+          .filter(r => r.media_type === "tv" || r.media_type === "movie")
+          .slice(0, 20);
+
         if (!list.length) {
-          resultsDiv.innerHTML = `<div class="text-xs text-slate-500">Sonuç bulunamadı.</div>`;
+          resultsDiv.innerHTML = `<div class="text-xs text-slate-500 py-4 text-center">Sonuç bulunamadı.</div>`;
           return;
         }
         resultsDiv.innerHTML = list.map(r => {
@@ -635,18 +734,19 @@
             year,
             overview: r.overview || "",
             tmdbRating: r.vote_average ? r.vote_average.toFixed(1) : "",
-            poster: r.poster_path || ""
+            poster: r.poster_path || "",
+            backdrop: r.backdrop_path || ""
           }).replace(/'/g, "&apos;");
 
           return `
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 flex gap-3 items-center">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3 flex gap-3 items-center">
               ${poster}
               <div class="flex-1 min-w-0">
                 <h4 class="text-sm font-bold text-white truncate">${title}</h4>
                 <p class="text-xs text-slate-400 mt-0.5">${r.media_type === "tv" ? "Dizi" : "Film"}${year ? " • " + year : ""}${r.vote_average ? " • ★ " + r.vote_average.toFixed(1) : ""}</p>
                 ${r.overview ? `<p class="text-[11px] text-slate-500 line-clamp-2 mt-1">${r.overview}</p>` : ""}
               </div>
-              <button data-add-tmdb='${payload}' ${already ? "disabled" : ""} class="px-3.5 py-2 rounded-xl ${already ? "bg-emerald-700/60 text-emerald-200" : "bg-amber-500 hover:bg-amber-400 text-slate-950"} text-xs font-bold shrink-0">
+              <button data-add-tmdb='${payload}' ${already ? "disabled" : ""} class="px-3.5 py-2 rounded-xl ${already ? "bg-emerald-700/60 text-emerald-200" : "bg-amber-500 hover:bg-amber-400 text-slate-950"} text-xs font-bold shrink-0 transition">
                 ${already ? "Listede ✓" : "+ Ekle"}
               </button>
             </div>
@@ -657,6 +757,30 @@
       }
     }
 
+    function loadDiscoverFeed(feed) {
+      const k = encodeURIComponent(tmdbApiKey);
+      if (feed === "trending") {
+        fetchTmdb(`https://api.themoviedb.org/3/trending/all/week?api_key=${k}&language=tr-TR`);
+      } else if (feed === "popular_tv") {
+        fetchTmdb(`https://api.themoviedb.org/3/tv/popular?api_key=${k}&language=tr-TR`, "tv");
+      } else if (feed === "popular_movie") {
+        fetchTmdb(`https://api.themoviedb.org/3/movie/popular?api_key=${k}&language=tr-TR`, "movie");
+      } else if (feed === "top_rated") {
+        fetchTmdb(`https://api.themoviedb.org/3/tv/top_rated?api_key=${k}&language=tr-TR`, "tv");
+      }
+    }
+
+    document.querySelectorAll(".feed-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".feed-btn").forEach(b => {
+          b.className = b === btn
+            ? "feed-btn shrink-0 px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-semibold text-amber-300"
+            : "feed-btn shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-medium text-slate-300";
+        });
+        loadDiscoverFeed(btn.dataset.feed);
+      });
+    });
+
     document.getElementById("btn-tmdb-search").addEventListener("click", () => {
       const q = document.getElementById("tmdb-query").value.trim();
       if (!q) return;
@@ -665,10 +789,6 @@
 
     document.getElementById("tmdb-query").addEventListener("keydown", (e) => {
       if (e.key === "Enter") document.getElementById("btn-tmdb-search").click();
-    });
-
-    document.getElementById("btn-tmdb-trending").addEventListener("click", () => {
-      fetchTmdb(`https://api.themoviedb.org/3/trending/all/week?api_key=${encodeURIComponent(tmdbApiKey)}&language=tr-TR`);
     });
 
     document.getElementById("tmdb-results").addEventListener("click", async (e) => {
@@ -689,6 +809,7 @@
       btn.className = "px-3.5 py-2 rounded-xl bg-emerald-700/60 text-emerald-200 text-xs font-bold shrink-0";
     });
 
+    // SETTINGS & BACKUP
     document.getElementById("btn-save-tmdb").addEventListener("click", async () => {
       if (!currentUser) return;
       const val = document.getElementById("input-tmdb-key").value.trim();
@@ -715,6 +836,7 @@
         rating: 0,
         note: "",
         poster: "",
+        backdrop: "",
         updatedAt: Date.now()
       });
       document.getElementById("manual-title").value = "";
