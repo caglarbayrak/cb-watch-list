@@ -64,7 +64,6 @@
 
     <!-- TAB 1: LISTEM -->
     <main id="tab-list" class="p-4 space-y-4">
-      <!-- Status Filter Pills -->
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
         <button data-filter="all" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500 text-slate-950">Tümü (<span id="count-all">0</span>)</button>
         <button data-filter="watching" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300">İzleniyor (<span id="count-watching">0</span>)</button>
@@ -73,7 +72,6 @@
         <button data-filter="dropped" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300">Bırakıldı (<span id="count-dropped">0</span>)</button>
       </div>
 
-      <!-- Search, Type & Sort Bar -->
       <div class="flex gap-2">
         <input id="list-search" type="text" placeholder="Listemde ara..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
         <select id="type-filter" class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 focus:outline-none focus:border-amber-500">
@@ -88,7 +86,6 @@
         </select>
       </div>
 
-      <!-- Watchlist Cards -->
       <div id="watchlist-container" class="space-y-3"></div>
     </main>
 
@@ -126,17 +123,15 @@
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
           <div class="text-xs text-slate-400 mb-1">İzlenen Dizi Bölümü</div>
           <div id="stat-episodes" class="text-2xl font-bold text-sky-400">0</div>
-          <div class="text-[11px] text-slate-500 mt-1">Kayıtlı ilerleme toplamı</div>
+          <div id="stat-episodes-sub" class="text-[11px] text-slate-500 mt-1">Kayıtlı ilerleme toplamı</div>
         </div>
       </div>
 
-      <!-- Status Distribution Bar -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
         <h2 class="text-sm font-semibold text-white">Durum Dağılımı</h2>
         <div id="stat-bars" class="space-y-2.5 text-xs"></div>
       </div>
 
-      <!-- Top Rated -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
         <h2 class="text-sm font-semibold text-white">En Yüksek Puan Verdiklerim</h2>
         <div id="stat-top-rated" class="space-y-2 text-xs text-slate-300"></div>
@@ -278,7 +273,7 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyA_pKIdbXAuKkrErK_YWuHYHLA0ayC_fTJE",
+      apiKey: "AIzaSyAXSlTwgSAyv3TI6hI0eJ_7v8JrsAPmxG0",
       authDomain: "cb-watch-list.firebaseapp.com",
       projectId: "cb-watch-list",
       storageBucket: "cb-watch-list.firebasestorage.app",
@@ -362,7 +357,6 @@
       });
     });
 
-    // TAB SWITCHING
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const target = btn.dataset.tab;
@@ -377,7 +371,6 @@
       });
     });
 
-    // FILTER BUTTONS
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         currentFilter = btn.dataset.filter;
@@ -473,7 +466,6 @@
       }).join("");
     }
 
-    // WATCHLIST CARD CLICK (+1 EPISODE OR OPEN DETAIL MODAL)
     document.getElementById("watchlist-container").addEventListener("click", async (e) => {
       const epBtn = e.target.closest("[data-action='ep-plus']");
       if (epBtn && currentUser) {
@@ -496,7 +488,6 @@
       }
     });
 
-    // DETAIL MODAL
     function openModal(item) {
       activeModalItem = item;
       modalRating = item.rating || 0;
@@ -559,7 +550,6 @@
       activeModalItem = null;
     });
 
-    // STATISTICS
     function renderStats() {
       const total = items.length;
       const tvCount = items.filter(i => i.type === "tv").length;
@@ -611,7 +601,6 @@
         : `<div class="text-slate-500">Henüz puan verdiğin yapım yok. Kartlara dokunup yıldız verebilirsin.</div>`;
     }
 
-    // TMDB DISCOVER
     async function fetchTmdb(url) {
       const resultsDiv = document.getElementById("tmdb-results");
       if (!tmdbApiKey) {
@@ -700,7 +689,6 @@
       btn.className = "px-3.5 py-2 rounded-xl bg-emerald-700/60 text-emerald-200 text-xs font-bold shrink-0";
     });
 
-    // SETTINGS & BACKUP
     document.getElementById("btn-save-tmdb").addEventListener("click", async () => {
       if (!currentUser) return;
       const val = document.getElementById("input-tmdb-key").value.trim();
