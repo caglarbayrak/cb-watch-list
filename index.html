@@ -46,30 +46,48 @@
 
   <!-- MAIN APP -->
   <div id="app-screen" class="hidden max-w-4xl mx-auto">
-    <!-- TOP HEADER (Emojisiz zarif başlık + paralel butonlar) -->
-    <header class="sticky top-0 z-20 bg-[#0b1120]/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-3 flex items-center justify-between gap-2">
-      <div class="min-w-0">
-        <div class="flex items-center gap-1.5">
-          <h1 class="text-[15px] font-black tracking-tight text-white leading-none">CB Watch List</h1>
-          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400">v3.0</span>
+    <!-- TOP HEADER -->
+    <header class="sticky top-0 z-20 bg-[#0b1120]/95 backdrop-blur-md border-b border-slate-800/80 px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <!-- Sol: Başlık + Hemen Yanında Kompakt Çevrimiçi Rozeti -->
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-sm font-black tracking-tight text-white leading-none truncate">CB Watch List</h1>
+            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-700/50 text-[9px] font-bold text-emerald-400 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Çevrimiçi</span>
+            </span>
+          </div>
+          <p class="text-[10px] font-medium text-slate-400 mt-1 truncate">Kişisel Dizi &amp; Film Arşivi</p>
         </div>
-        <p class="text-[11px] font-medium text-slate-400 mt-1 truncate">Kişisel Dizi &amp; Film Arşivi</p>
       </div>
 
+      <!-- Sağ: Listemde Ara Butonu + Sarı/Turuncu + Ekle + Sarı/Turuncu Ayarlar Çarkı -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <div class="h-8 px-2.5 rounded-xl bg-emerald-950/80 border border-emerald-700/50 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>Çevrimiçi</span>
-        </div>
-        <button id="btn-open-add" class="h-8 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-slate-950 font-extrabold text-xs shadow flex items-center gap-1 transition">+ Ekle</button>
-        <button id="btn-open-settings" title="Ayarlar" class="h-8 px-2.5 rounded-xl bg-[#111827] border border-slate-800 hover:border-slate-700 text-slate-200 flex items-center justify-center gap-1 text-xs font-semibold transition">
-          <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="btn-toggle-local-search" title="Listemde Ara" class="h-8 w-8 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/80 text-slate-200 flex items-center justify-center transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
+          </svg>
+        </button>
+        <button id="btn-open-add" class="h-8 px-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-slate-950 font-extrabold text-xs shadow flex items-center gap-1 transition">+ Ekle</button>
+        <button id="btn-open-settings" title="Ayarlar" class="h-8 w-8 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-slate-950 shadow flex items-center justify-center transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
           </svg>
         </button>
       </div>
     </header>
+
+    <!-- LOCAL SEARCH DRAWER (Sadece Kullanıcının Kendi Listesinde Arar) -->
+    <div id="local-search-bar" class="hidden sticky top-[53px] z-20 bg-[#0b1120]/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-2.5">
+      <div class="relative flex items-center">
+        <input id="input-local-search" type="text" placeholder="Kendi listemde dizi veya film ara..." class="w-full pl-3.5 pr-16 py-2 rounded-xl bg-[#111827] border border-amber-500/40 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-500" />
+        <button id="btn-clear-local-search" class="hidden absolute right-8 text-slate-400 hover:text-white text-xs px-1.5">Temizle</button>
+        <button id="btn-close-local-search" class="absolute right-2.5 text-slate-400 hover:text-white text-sm font-bold">✕</button>
+      </div>
+      <div id="local-search-results" class="hidden mt-2.5 max-h-72 overflow-y-auto space-y-2"></div>
+    </div>
 
     <!-- TOAST NOTIFICATION -->
     <div id="toast-banner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[92%] bg-emerald-950/95 border border-emerald-500/50 text-emerald-200 px-4 py-3 rounded-2xl shadow-2xl text-xs font-semibold text-center"></div>
@@ -88,39 +106,48 @@
       <div id="media-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
     </main>
 
-    <!-- VIEW: PROFIL & ISTATISTIKLER -->
-    <main id="view-profile" class="hidden p-4 space-y-4">
-      <!-- Greeting Banner -->
-      <div class="bg-gradient-to-r from-[#111827] to-[#162036] border border-slate-800 rounded-3xl p-5 flex items-center justify-between gap-3">
+    <!-- VIEW: YENİ (Yayın Tarihi Belli Olan Yeni Sezonlar & Yaklaşan İzleme Listesi Filmleri) -->
+    <main id="view-upcoming" class="hidden p-4 space-y-4">
+      <div class="flex items-center justify-between gap-2">
         <div>
-          <p class="text-xs text-amber-400 font-semibold">Hoş Geldin</p>
-          <h2 id="profile-greeting" class="text-xl sm:text-2xl font-black text-white mt-0.5">Merhaba</h2>
-          <p class="text-[11px] text-slate-400 mt-1">Tüm değişikliklerin otomatik olarak bulut hesabına kaydedilir.</p>
+          <h2 class="text-2xl font-extrabold text-white">Yeni &amp; Yaklaşanlar</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Yeni sezon tarihi açıklanan dizilerin ve yayın tarihi belli olan izleme listesi filmlerin.</p>
         </div>
-        <button id="btn-profile-edit-name" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-slate-200 shrink-0">Adı Düzenle</button>
+        <button id="btn-refresh-upcoming" class="px-3 py-1.5 rounded-xl bg-[#111827] border border-slate-800 hover:border-amber-500/50 text-xs font-bold text-amber-400 shrink-0 transition">↻ Güncelle</button>
       </div>
 
-      <!-- Watch Time Hero Card (Dakika / Saat / Gün) -->
-      <div class="bg-[#111827] border border-slate-800 rounded-3xl p-5 space-y-3">
+      <div id="upcoming-loading" class="hidden text-xs text-slate-400 py-6 text-center">TMDB yayın takvimi kontrol ediliyor...</div>
+      <div id="upcoming-list" class="space-y-3"></div>
+    </main>
+
+    <!-- VIEW: PROFIL & ISTATISTIKLER -->
+    <main id="view-profile" class="hidden p-4 space-y-4">
+      <!-- Greeting Banner (Adı Düzenle Butonu Kaldırıldı) -->
+      <div class="bg-gradient-to-r from-[#111827] to-[#162036] border border-slate-800 rounded-3xl p-5">
+        <p class="text-xs text-amber-400 font-semibold">Hoş Geldin</p>
+        <h2 id="profile-greeting" class="text-xl sm:text-2xl font-black text-white mt-0.5">Merhaba</h2>
+        <p class="text-[11px] text-slate-400 mt-1">Tüm değişikliklerin otomatik olarak bulut hesabına kaydedilir.</p>
+      </div>
+
+      <!-- Cumulative Watch Time Hero Card (Toplam XX gün, XX saat, XX dakika) -->
+      <div class="bg-gradient-to-br from-[#111827] via-[#131c31] to-[#0f172a] border border-amber-500/25 rounded-3xl p-5 space-y-3 shadow-xl">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-extrabold text-white">Toplam İzleme Süren</h3>
-          <span class="text-[11px] text-slate-400">Dizi + Film Toplamı</span>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Toplam İzleme Süren</span>
+          <span id="time-total-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">0 dk</span>
         </div>
-        <div class="grid grid-cols-3 gap-2.5 text-center">
-          <div class="bg-[#0b1120] border border-slate-800/90 rounded-2xl p-3.5">
-            <div id="time-minutes" class="text-xl sm:text-2xl font-black text-amber-400">0</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Dakika</div>
-          </div>
-          <div class="bg-[#0b1120] border border-slate-800/90 rounded-2xl p-3.5">
-            <div id="time-hours" class="text-xl sm:text-2xl font-black text-emerald-400">0</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Saat</div>
-          </div>
-          <div class="bg-[#0b1120] border border-slate-800/90 rounded-2xl p-3.5">
-            <div id="time-days" class="text-xl sm:text-2xl font-black text-sky-400">0.0</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Gün</div>
-          </div>
+
+        <p class="text-base sm:text-lg font-bold text-slate-200 leading-relaxed">
+          Bugüne kadar toplam
+          <span id="cum-days" class="text-2xl sm:text-3xl font-black text-amber-400">0</span> <span class="text-white font-extrabold">gün,</span>
+          <span id="cum-hours" class="text-2xl sm:text-3xl font-black text-emerald-400">0</span> <span class="text-white font-extrabold">saat,</span>
+          <span id="cum-minutes" class="text-2xl sm:text-3xl font-black text-sky-400">0</span> <span class="text-white font-extrabold">dakika</span>
+          dizi ve film izlediniz.
+        </p>
+
+        <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+          <span id="time-tv-breakdown">Diziler: 0 sa</span>
+          <span id="time-movie-breakdown">Filmler: 0 sa</span>
         </div>
-        <p id="time-summary-text" class="text-xs text-slate-400 text-center pt-1"></p>
       </div>
 
       <!-- Summary Counters -->
@@ -302,7 +329,7 @@
         <!-- TMDB API Key -->
         <div class="space-y-2 pt-2 border-t border-slate-800">
           <label class="block text-xs font-bold text-white">TMDB API Anahtarı (32 Hane)</label>
-          <p class="text-[11px] text-slate-400">Orijinal dizi ve bölüm adları, yeni sezon bilgisi ve seri devam filmleri için bir kez kaydet.</p>
+          <p class="text-[11px] text-slate-400">Orijinal dizi ve bölüm adları, yeni sezon tarihleri ve seri devam filmleri için bir kez kaydet.</p>
           <input id="input-tmdb-key" type="text" placeholder="TMDB API anahtarını yapıştır..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1120] border border-slate-800 text-xs text-white focus:outline-none focus:border-amber-500" />
           <button id="btn-save-tmdb" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs">Kaydet</button>
           <div id="settings-msg" class="hidden text-xs text-emerald-400"></div>
@@ -322,26 +349,32 @@
       </div>
     </div>
 
-    <!-- BOTTOM NAV (PROFİL | DİZİLER | FİLMLER) -->
+    <!-- BOTTOM NAV (4 SEKME: PROFİL | DİZİLER | FİLMLER | YENİ — SAYI ROZETLERİ KALDIRILDI) -->
     <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#0b1120]/95 backdrop-blur-md border-t border-slate-800/90">
-      <div class="max-w-4xl mx-auto grid grid-cols-3">
-        <button data-nav="profile" class="nav-btn py-2.5 flex flex-col items-center gap-1 text-slate-400 text-xs font-medium">
-          <span class="text-base">👤</span>
+      <div class="max-w-4xl mx-auto grid grid-cols-4">
+        <button data-nav="profile" class="nav-btn py-2.5 flex flex-col items-center gap-1 text-slate-400 text-[11px] font-medium transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
           <span>Profil</span>
         </button>
-        <button data-nav="tv" class="nav-btn py-2.5 flex flex-col items-center gap-1 text-amber-400 text-xs font-bold relative">
-          <div class="relative">
-            <span class="text-base">📺</span>
-            <span id="badge-tv" class="absolute -top-1.5 -right-3.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold flex items-center justify-center">0</span>
-          </div>
+        <button data-nav="tv" class="nav-btn py-2.5 flex flex-col items-center gap-1 text-amber-400 text-[11px] font-bold transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
           <span>Diziler</span>
         </button>
-        <button data-nav="movie" class="nav-btn py-2.5 flex flex-col items-center gap-1 text-slate-400 text-xs font-medium relative">
-          <div class="relative">
-            <span class="text-base">🎞️</span>
-            <span id="badge-movie" class="absolute -top-1.5 -right-3.5 min-w-[18px] h-[18px] px-1 rounded-full bg-slate-700 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
-          </div>
+        <button data-nav="movie" class="nav-btn py-2.5 flex flex-col items-center gap-1 text-slate-400 text-[11px] font-medium transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
+          </svg>
           <span>Filmler</span>
+        </button>
+        <button data-nav="upcoming" class="nav-btn py-2.5 flex flex-col items-center gap-1 text-slate-400 text-[11px] font-medium transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span>Yeni</span>
         </button>
       </div>
     </nav>
@@ -386,7 +419,7 @@
 
     let currentUser = null;
     let items = [];
-    let currentNav = "tv"; // "profile" | "tv" | "movie"
+    let currentNav = "tv"; // "profile" | "tv" | "movie" | "upcoming"
     let currentStatusFilter = "all";
     let tmdbApiKey = "";
     let customDisplayName = "";
@@ -435,7 +468,6 @@
       if (confirmNoCallback) await confirmNoCallback();
     });
 
-    // DİZİ SEKMELERİ: Tümü, İzleme Listesi, Devam Edenler, Yeni Sezon, Bırakılanlar, Tamamlananlar
     const tvStatusOptions = [
       { key: "all", label: "Tümü" },
       { key: "watchlist", label: "İzleme Listesi" },
@@ -445,18 +477,12 @@
       { key: "completed", label: "Tamamlananlar" }
     ];
 
-    // FİLM SEKMELERİ: Tümü, İzleme Listesi, İzlenenler
     const movieStatusOptions = [
       { key: "all", label: "Tümü" },
       { key: "watchlist", label: "İzleme Listesi" },
       { key: "completed", label: "İzlenenler" }
     ];
 
-    // RENK KURALLARI (Rozet Arka Planı & Progress Bar Birebir Aynı):
-    // - Tamamlanan Diziler (completed) & İzlenen Filmler (completed): YEŞİL (bg-emerald-500)
-    // - Devam Eden Diziler (watching) & İzleme Listesindeki Dizi/Filmler (watchlist): SARI/TURUNCU (bg-amber-500)
-    // - Yeni Sezon Bekleyen Diziler (new_season): MAVİ (bg-sky-500)
-    // - Bırakılan Diziler (dropped): KIRMIZI (bg-rose-500)
     const tvStatusMeta = {
       watchlist: { label: "İzleme Listesi", badgeCls: "bg-amber-500 text-slate-950", barCls: "bg-amber-500" },
       watching: { label: "Devam Edenler", badgeCls: "bg-amber-500 text-slate-950", barCls: "bg-amber-500" },
@@ -519,6 +545,15 @@
         if (!Number.isNaN(y)) return Date.UTC(y, 0, 1);
       }
       return 0;
+    }
+
+    function formatTurkishDate(isoStr) {
+      if (!isoStr) return "";
+      const parts = isoStr.split("-");
+      if (parts.length !== 3) return isoStr;
+      const months = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+      const mIdx = Number(parts[1]) - 1;
+      return `${Number(parts[2])} ${months[mIdx] || parts[1]} ${parts[0]}`;
     }
 
     let toastTimer = null;
@@ -603,9 +638,9 @@
       const colRef = collection(db, "users", user.uid, "watchlist");
       unsubscribeItems = onSnapshot(colRef, (snapshot) => {
         items = snapshot.docs.map(d => ({ ...d.data(), docId: d.id, id: d.id }));
-        updateBadges();
         renderMediaGrid();
         renderProfileStats();
+        if (currentNav === "upcoming") renderUpcomingTab();
         if (activeItem) {
           const fresh = items.find(i => i.docId === activeItem.docId);
           if (fresh) {
@@ -620,10 +655,80 @@
       });
     });
 
-    function updateBadges() {
-      document.getElementById("badge-tv").textContent = items.filter(i => i.type === "tv").length;
-      document.getElementById("badge-movie").textContent = items.filter(i => i.type === "movie").length;
+    // LOCAL SEARCH IN USER'S OWN ARCHIVE (Üstteki Arama İkonu)
+    const localSearchBar = document.getElementById("local-search-bar");
+    const localSearchInput = document.getElementById("input-local-search");
+    const localSearchResults = document.getElementById("local-search-results");
+    const clearLocalBtn = document.getElementById("btn-clear-local-search");
+
+    document.getElementById("btn-toggle-local-search").addEventListener("click", () => {
+      const opening = localSearchBar.classList.contains("hidden");
+      localSearchBar.classList.toggle("hidden", !opening);
+      if (opening) {
+        localSearchInput.focus();
+        renderLocalSearch();
+      }
+    });
+
+    document.getElementById("btn-close-local-search").addEventListener("click", () => {
+      localSearchBar.classList.add("hidden");
+      localSearchInput.value = "";
+      localSearchResults.classList.add("hidden");
+    });
+
+    clearLocalBtn.addEventListener("click", () => {
+      localSearchInput.value = "";
+      clearLocalBtn.classList.add("hidden");
+      renderLocalSearch();
+      localSearchInput.focus();
+    });
+
+    localSearchInput.addEventListener("input", () => {
+      clearLocalBtn.classList.toggle("hidden", !localSearchInput.value);
+      renderLocalSearch();
+    });
+
+    function renderLocalSearch() {
+      const q = localSearchInput.value.trim().toLowerCase();
+      if (!q) {
+        localSearchResults.classList.add("hidden");
+        localSearchResults.innerHTML = "";
+        return;
+      }
+      const matches = items.filter(i => (i.title || "").toLowerCase().includes(q));
+      localSearchResults.classList.remove("hidden");
+
+      if (!matches.length) {
+        localSearchResults.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">Listende "${q}" ile eşleşen yapım bulunamadı.</div>`;
+        return;
+      }
+
+      localSearchResults.innerHTML = matches.map(item => {
+        const vis = getStatusVisuals(item);
+        const poster = item.poster
+          ? `<img src="https://image.tmdb.org/t/p/w185${item.poster}" class="w-10 h-14 object-cover rounded-lg bg-slate-800 shrink-0" />`
+          : `<div class="w-10 h-14 rounded-lg bg-slate-800 flex items-center justify-center text-xs shrink-0">${item.type === "tv" ? "TV" : "Film"}</div>`;
+        return `
+          <div data-local-hit="${item.docId}" class="bg-[#111827] hover:bg-slate-800 border border-slate-800 rounded-xl p-2 flex items-center gap-3 cursor-pointer transition">
+            ${poster}
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-bold text-white truncate">${item.title}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${item.type === "tv" ? "Dizi" : "Film"}${item.year ? " • " + item.year : ""}</div>
+            </div>
+            <span class="shrink-0 text-[10px] font-extrabold px-2 py-0.5 rounded-md ${vis.badgeCls}">${vis.label}</span>
+          </div>
+        `;
+      }).join("");
     }
+
+    localSearchResults.addEventListener("click", (e) => {
+      const hit = e.target.closest("[data-local-hit]");
+      if (!hit) return;
+      const item = items.find(i => i.docId === hit.dataset.localHit);
+      if (!item) return;
+      localSearchBar.classList.add("hidden");
+      openItemDetail(item);
+    });
 
     function renderStatusBar() {
       const bar = document.getElementById("status-bar");
@@ -649,7 +754,7 @@
       renderMediaGrid();
     });
 
-    // BOTTOM NAV (PROFİL | DİZİLER | FİLMLER)
+    // BOTTOM NAV (4 SEKME: PROFİL | DİZİLER | FİLMLER | YENİ)
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         currentNav = btn.dataset.nav;
@@ -661,9 +766,9 @@
           b.classList.toggle("text-slate-400", !active);
         });
 
-        const isProfile = currentNav === "profile";
-        document.getElementById("view-profile").classList.toggle("hidden", !isProfile);
-        document.getElementById("view-media").classList.toggle("hidden", isProfile);
+        document.getElementById("view-profile").classList.toggle("hidden", currentNav !== "profile");
+        document.getElementById("view-upcoming").classList.toggle("hidden", currentNav !== "upcoming");
+        document.getElementById("view-media").classList.toggle("hidden", currentNav === "profile" || currentNav === "upcoming");
 
         if (currentNav === "tv") {
           document.getElementById("section-title").textContent = "Diziler";
@@ -675,15 +780,133 @@
           document.getElementById("section-subtitle").textContent = "İzleme listen ve izlediğin filmler.";
           renderStatusBar();
           renderMediaGrid();
+        } else if (currentNav === "upcoming") {
+          renderUpcomingTab();
         } else {
           renderProfileStats();
         }
       });
     });
 
+    // YENİ SEKME: YENİ SEZON BEKLEYEN DİZİLERİN YAYIN TARİHİ + HENÜZ YAYINLANMAMIŞ İZLEME LİSTESİ FİLMLERİNİN YAYIN TARİHİ
+    async function refreshUpcomingMetadata() {
+      if (!currentUser || !tmdbApiKey) return;
+      const loading = document.getElementById("upcoming-loading");
+      loading.classList.remove("hidden");
+
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const targets = items.filter(i => {
+        if (i.type === "tv" && computeEffectiveStatus(i) === "new_season" && i.tmdbId) return true;
+        if (i.type === "movie" && computeEffectiveStatus(i) === "watchlist" && i.tmdbId) {
+          return !i.releaseDate || i.releaseDate >= todayIso;
+        }
+        return false;
+      });
+
+      for (const item of targets) {
+        try {
+          if (item.type === "tv") {
+            const res = await fetch(`https://api.themoviedb.org/3/tv/${item.tmdbId}?api_key=${encodeURIComponent(tmdbApiKey)}&language=en-US`);
+            const d = await res.json();
+            const nextAir = d.next_episode_to_air ? (d.next_episode_to_air.air_date || "") : "";
+            const nextSeasonNum = d.next_episode_to_air ? d.next_episode_to_air.season_number : null;
+            await setDoc(doc(db, "users", currentUser.uid, "watchlist", item.docId), {
+              nextAirDate: nextAir,
+              nextSeasonNumber: nextSeasonNum,
+              inProduction: Boolean(d.in_production)
+            }, { merge: true });
+          } else {
+            const res = await fetch(`https://api.themoviedb.org/3/movie/${item.tmdbId}?api_key=${encodeURIComponent(tmdbApiKey)}&language=en-US`);
+            const d = await res.json();
+            if (d.release_date) {
+              await setDoc(doc(db, "users", currentUser.uid, "watchlist", item.docId), {
+                releaseDate: d.release_date,
+                year: d.release_date.slice(0, 4)
+              }, { merge: true });
+            }
+          }
+        } catch (_) {}
+      }
+
+      loading.classList.add("hidden");
+      renderUpcomingTab();
+    }
+
+    document.getElementById("btn-refresh-upcoming").addEventListener("click", refreshUpcomingMetadata);
+
+    function renderUpcomingTab() {
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      // 1. Yeni sezon bekleyen diziler (yayın tarihi belli olanlar)
+      const upcomingShows = items.filter(i =>
+        i.type === "tv" &&
+        computeEffectiveStatus(i) === "new_season" &&
+        Boolean(i.nextAirDate)
+      );
+
+      // 2. İzleme listesindeki ama henüz yayınlanmamış filmler (yayın tarihi bugün veya sonrası belli olanlar)
+      const upcomingMovies = items.filter(i =>
+        i.type === "movie" &&
+        computeEffectiveStatus(i) === "watchlist" &&
+        Boolean(i.releaseDate) &&
+        i.releaseDate >= todayIso
+      );
+
+      const combined = [
+        ...upcomingShows.map(s => ({ ...s, targetDate: s.nextAirDate })),
+        ...upcomingMovies.map(m => ({ ...m, targetDate: m.releaseDate }))
+      ].sort((a, b) => a.targetDate.localeCompare(b.targetDate));
+
+      const container = document.getElementById("upcoming-list");
+      if (!combined.length) {
+        container.innerHTML = `
+          <div class="bg-[#111827] border border-slate-800 rounded-2xl p-6 text-center space-y-2">
+            <p class="text-sm font-bold text-slate-300">Şu an yayın tarihi açıklanmış yeni sezon veya yaklaşan film bulunmuyor.</p>
+            <p class="text-xs text-slate-500">Yeni sezon bekleyen dizilerin veya vizyon tarihi açıklanan izleme listesi filmlerinin tarihi TMDB'de duyurulduğunda otomatik burada listelenir.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = combined.map(item => {
+        const isTv = item.type === "tv";
+        const formattedDate = formatTurkishDate(item.targetDate);
+        const diffDays = Math.ceil((Date.parse(item.targetDate) - Date.parse(todayIso)) / 86400000);
+        const countdownLabel = diffDays <= 0 ? "Bugün Yayında!" : `${diffDays} gün kaldı`;
+        const subTitle = isTv
+          ? `${item.nextSeasonNumber ? item.nextSeasonNumber + ". Sezon Başlangıcı" : "Yeni Sezon"} • Yayın Tarihi: ${formattedDate}`
+          : `Vizyon Tarihi: ${formattedDate}`;
+
+        const poster = item.poster
+          ? `<img src="https://image.tmdb.org/t/p/w185${item.poster}" class="w-14 h-20 object-cover rounded-xl bg-slate-800 shrink-0" />`
+          : `<div class="w-14 h-20 rounded-xl bg-slate-800 flex items-center justify-center text-xs font-bold shrink-0">${isTv ? "TV" : "Film"}</div>`;
+
+        return `
+          <div data-open-upcoming="${item.docId}" class="bg-[#111827] hover:bg-slate-900 border border-slate-800 rounded-2xl p-3 flex items-center gap-3.5 cursor-pointer transition">
+            ${poster}
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md ${isTv ? "bg-sky-500 text-slate-950" : "bg-amber-500 text-slate-950"}">${isTv ? "Yeni Sezon" : "Yaklaşan Film"}</span>
+                <span class="text-[11px] font-bold text-emerald-400">${countdownLabel}</span>
+              </div>
+              <h3 class="text-sm font-extrabold text-white truncate mt-1">${item.title}</h3>
+              <p class="text-xs text-slate-400 mt-0.5">${subTitle}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("upcoming-list").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-open-upcoming]");
+      if (!card) return;
+      const item = items.find(i => i.docId === card.dataset.openUpcoming);
+      if (item) openItemDetail(item);
+    });
+
     // RENDER 3-COLUMN GRID + ÖZEL SIRALAMA KURALLARI
     function renderMediaGrid() {
-      if (currentNav === "profile") return;
+      if (currentNav === "profile" || currentNav === "upcoming") return;
       const type = currentNav;
       let filtered = items.filter(i => i.type === type);
 
@@ -692,13 +915,6 @@
       }
 
       if (type === "tv") {
-        // Diziler "Tümü" Sıralama Önceliği:
-        // 1. Devam Edenler (watching)
-        // 2. Bırakılanlar (dropped)
-        // 3. Yeni Sezon (new_season)
-        // 4. Tamamlananlar (completed)
-        // 5. İzleme Listesi (watchlist)
-        // Aynı gruptakiler kendi içinde en yeni yayın tarihine göre (yeniden eskiye) sıralanır.
         const tvOrder = { watching: 1, dropped: 2, new_season: 3, completed: 4, watchlist: 5 };
         filtered.sort((a, b) => {
           const sa = tvOrder[computeEffectiveStatus(a)] || 9;
@@ -707,10 +923,6 @@
           return getReleaseTimestamp(b) - getReleaseTimestamp(a);
         });
       } else {
-        // Filmler "Tümü" Sıralama Önceliği:
-        // 1. İzleme Listesi (watchlist)
-        // 2. İzlenenler (completed)
-        // Aynı gruptakiler kendi içinde en güncel yayın tarihine göre (yeniden eskiye) sıralanır.
         const movieOrder = { watchlist: 1, completed: 2 };
         filtered.sort((a, b) => {
           const sa = movieOrder[computeEffectiveStatus(a)] || 9;
@@ -777,14 +989,13 @@
       }).join("");
     }
 
-    // SIRALI SERİ FİLM EKLEME (Harry Potter 1 -> 2, Matrix 1 -> 2 adım adım)
+    // SIRALI SERİ FİLM EKLEME
     async function autoQueueNextSequel(movieItem) {
       if (!currentUser || !tmdbApiKey || !movieItem || movieItem.type !== "movie") return;
 
       let collectionId = movieItem.collectionId ? Number(movieItem.collectionId) : null;
       let collectionName = movieItem.collectionName || "";
 
-      // Eğer kayıtta collectionId yoksa TMDB'den anında sorgulayıp tamamla
       if (!collectionId && movieItem.tmdbId) {
         try {
           const mRes = await fetch(`https://api.themoviedb.org/3/movie/${movieItem.tmdbId}?api_key=${encodeURIComponent(tmdbApiKey)}&language=en-US`);
@@ -808,7 +1019,6 @@
         const parts = Array.isArray(colData.parts) ? colData.parts : [];
         if (parts.length <= 1) return;
 
-        // Yayın tarihine göre kronolojik sırala
         const sortedParts = [...parts].sort((a, b) => {
           const da = a.release_date || "9999-12-31";
           const db = b.release_date || "9999-12-31";
@@ -818,7 +1028,6 @@
         const currentIdx = sortedParts.findIndex(p => Number(p.id) === Number(movieItem.tmdbId));
         if (currentIdx === -1) return;
 
-        // Mevcut filmden sonra gelen ve henüz listede olmayan İLK devam filmini bul
         const remainingSequels = sortedParts.slice(currentIdx + 1);
         const nextSeq = remainingSequels.find(seq => {
           const seqDocId = `movie_${seq.id}`;
@@ -869,7 +1078,7 @@
       }
     }
 
-    // TMDB TV CANLI DURUM SENKRONU
+    // TMDB TV CANLI DURUM & YENİ SEZON TARİHİ SENKRONU
     async function syncTvProductionStatus(item) {
       if (!currentUser || !tmdbApiKey || !item || item.type !== "tv" || !item.tmdbId) return;
       try {
@@ -880,6 +1089,9 @@
           const seasonCounts = item.seasonCounts || {};
           validSeasons.forEach(s => { seasonCounts[s.season_number] = s.episode_count; });
 
+          const nextAirDate = d.next_episode_to_air ? (d.next_episode_to_air.air_date || "") : "";
+          const nextSeasonNumber = d.next_episode_to_air ? d.next_episode_to_air.season_number : null;
+
           const patch = {
             title: d.original_name || d.name || item.title,
             originalLanguage: d.original_language || item.originalLanguage || "",
@@ -887,6 +1099,8 @@
             releaseDate: d.first_air_date || item.releaseDate || "",
             genres: Array.isArray(d.genres) ? d.genres.map(g => g.name) : (item.genres || []),
             inProduction: d.in_production,
+            nextAirDate,
+            nextSeasonNumber,
             totalSeasons: validSeasons.length || d.number_of_seasons || item.totalSeasons || 1,
             totalEpisodes: d.number_of_episodes || item.totalEpisodes || 1,
             seasonCounts
@@ -900,12 +1114,7 @@
       } catch (_) {}
     }
 
-    // OPEN DETAIL MODAL
-    document.getElementById("media-grid").addEventListener("click", (e) => {
-      const card = e.target.closest("[data-open-detail]");
-      if (!card) return;
-      const item = items.find(i => i.docId === card.dataset.openDetail);
-      if (!item) return;
+    function openItemDetail(item) {
       activeItem = item;
       activeSeasonNum = 1;
       refreshDetailModalUI();
@@ -914,6 +1123,14 @@
         loadSeasonEpisodes(item, 1);
         syncTvProductionStatus(item);
       }
+    }
+
+    // OPEN DETAIL MODAL
+    document.getElementById("media-grid").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-open-detail]");
+      if (!card) return;
+      const item = items.find(i => i.docId === card.dataset.openDetail);
+      if (item) openItemDetail(item);
     });
 
     document.getElementById("btn-close-detail").addEventListener("click", () => {
@@ -934,7 +1151,7 @@
 
       document.getElementById("modal-poster-box").innerHTML = item.poster
         ? `<img src="https://image.tmdb.org/t/p/w185${item.poster}" class="w-20 h-28 object-cover rounded-xl border border-slate-700 bg-slate-800 shadow" />`
-        : `<div class="w-20 h-28 rounded-xl border border-slate-700 bg-slate-800 flex items-center justify-center text-2xl">${isMovie ? "🎞️" : "📺"}</div>`;
+        : `<div class="w-20 h-28 rounded-xl border border-slate-700 bg-slate-800 flex items-center justify-center text-sm font-bold text-slate-400">${isMovie ? "Film" : "TV"}</div>`;
 
       document.getElementById("modal-title").textContent = item.title;
       const badge = document.getElementById("modal-status-badge");
@@ -1092,9 +1309,9 @@
           const targetTitle = activeItem.title;
 
           items = items.filter(i => i.docId !== targetDocId);
-          updateBadges();
           renderMediaGrid();
           renderProfileStats();
+          if (currentNav === "upcoming") renderUpcomingTab();
           document.getElementById("detail-modal").classList.add("hidden");
           activeItem = null;
 
@@ -1204,12 +1421,10 @@
         let mainLine = "";
 
         if (turkish) {
-          // YERLİ DİZİLER: Sıralı 1. Bölüm, 2. Bölüm ...
           const seqNo = getCumulativeEpisodeNumber(activeItem, sNum, ep.number);
           badgeNum = `#${seqNo}`;
           mainLine = distinctName ? `${seqNo}. Bölüm • ${ep.name}` : `${seqNo}. Bölüm`;
         } else {
-          // YABANCI DİZİLER: S01E01 formatı; özel orijinal bölüm adı varsa sadece o adı yazar, yoksa S01E01 olarak devam eder
           badgeNum = key;
           mainLine = distinctName ? ep.name : key;
         }
@@ -1334,7 +1549,7 @@
           const existing = items.find(i => i.docId === itemId);
           const poster = r.poster_path
             ? `<img src="https://image.tmdb.org/t/p/w185${r.poster_path}" class="w-12 h-18 object-cover rounded-lg bg-slate-800 shrink-0" />`
-            : `<div class="w-12 h-18 rounded-lg bg-slate-800 flex items-center justify-center shrink-0">${type === "tv" ? "📺" : "🎞️"}</div>`;
+            : `<div class="w-12 h-18 rounded-lg bg-slate-800 flex items-center justify-center text-xs shrink-0">${type === "tv" ? "TV" : "Film"}</div>`;
 
           let actionBtns = "";
           if (existing) {
@@ -1373,7 +1588,7 @@
       if (e.key === "Enter") searchTmdb();
     });
 
-    // Add from TMDB (Orijinal Dizi/Film Adı + Türler + Yayın Tarihi)
+    // Add from TMDB
     document.getElementById("tmdb-results").addEventListener("click", async (e) => {
       const btn = e.target.closest("[data-add-tmdb-id]");
       if (!btn || !currentUser || btn.disabled) return;
@@ -1386,7 +1601,6 @@
       const chosenStatus = btn.dataset.addStatus || "watchlist";
 
       try {
-        // Orijinal başlık için en-US, Türkçe açıklama için tr-TR birlikte al
         const [origRes, trRes] = await Promise.all([
           fetch(`https://api.themoviedb.org/3/${type}/${tmdbId}?api_key=${encodeURIComponent(tmdbApiKey)}&language=en-US`),
           fetch(`https://api.themoviedb.org/3/${type}/${tmdbId}?api_key=${encodeURIComponent(tmdbApiKey)}&language=tr-TR`)
@@ -1399,6 +1613,8 @@
         let totalEpisodes = 1;
         let runtime = 0;
         let inProduction = false;
+        let nextAirDate = "";
+        let nextSeasonNumber = null;
         let collectionId = null;
         let collectionName = "";
         const originalLanguage = d.original_language || "";
@@ -1416,6 +1632,8 @@
           validSeasons.forEach(s => { seasonCounts[s.season_number] = s.episode_count; });
           runtime = Array.isArray(d.episode_run_time) && d.episode_run_time.length ? d.episode_run_time[0] : 45;
           inProduction = Boolean(d.in_production);
+          nextAirDate = d.next_episode_to_air ? (d.next_episode_to_air.air_date || "") : "";
+          nextSeasonNumber = d.next_episode_to_air ? d.next_episode_to_air.season_number : null;
         } else {
           runtime = d.runtime || 120;
           if (d.belongs_to_collection && d.belongs_to_collection.id) {
@@ -1441,6 +1659,8 @@
           collectionName,
           status: chosenStatus,
           inProduction,
+          nextAirDate,
+          nextSeasonNumber,
           totalSeasons,
           totalEpisodes,
           seasonCounts,
@@ -1531,16 +1751,10 @@
       });
     });
 
-    // SETTINGS & PROFILE NAME MODAL
-    function openSettingsModal() {
+    // SETTINGS MODAL
+    document.getElementById("btn-open-settings").addEventListener("click", () => {
       document.getElementById("settings-msg").classList.add("hidden");
       document.getElementById("settings-modal").classList.remove("hidden");
-    }
-
-    document.getElementById("btn-open-settings").addEventListener("click", openSettingsModal);
-    document.getElementById("btn-profile-edit-name").addEventListener("click", () => {
-      openSettingsModal();
-      document.getElementById("input-display-name").focus();
     });
     document.getElementById("btn-close-settings").addEventListener("click", () => {
       document.getElementById("settings-modal").classList.add("hidden");
@@ -1582,9 +1796,9 @@
               await deleteDoc(doc(db, "users", currentUser.uid, "watchlist", d.id));
             }
             items = [];
-            updateBadges();
             renderMediaGrid();
             renderProfileStats();
+            if (currentNav === "upcoming") renderUpcomingTab();
             document.getElementById("settings-modal").classList.add("hidden");
             showToast("Tüm liste buluttan tamamen temizlendi.");
           } catch (err) {
@@ -1619,7 +1833,7 @@
       }
     });
 
-    // PROFILE & STATISTICS RENDERER
+    // PROFILE & STATISTICS RENDERER (Kümülatif Gün + Saat + Dakika)
     function renderProfileStats() {
       updateGreetingUI();
 
@@ -1629,30 +1843,36 @@
       const movieDone = movieItems.filter(i => computeEffectiveStatus(i) === "completed").length;
 
       let totalWatchedEp = 0;
-      let totalMinutes = 0;
+      let tvMinutes = 0;
+      let movieMinutes = 0;
 
       tvItems.forEach(i => {
         const epCount = Array.isArray(i.watchedList) ? i.watchedList.length : (Number(i.watchedEpisodes) || 0);
         const epRuntime = Number(i.runtime) || 45;
         totalWatchedEp += epCount;
-        totalMinutes += epCount * epRuntime;
+        tvMinutes += epCount * epRuntime;
       });
 
       movieItems.forEach(i => {
         if (computeEffectiveStatus(i) === "completed") {
-          totalMinutes += Number(i.runtime) || 120;
+          movieMinutes += Number(i.runtime) || 120;
         }
       });
 
-      const totalHours = Math.round(totalMinutes / 60);
-      const totalDays = (totalMinutes / 1440).toFixed(1);
+      const totalMinutes = tvMinutes + movieMinutes;
 
-      document.getElementById("time-minutes").textContent = totalMinutes.toLocaleString("tr-TR");
-      document.getElementById("time-hours").textContent = totalHours.toLocaleString("tr-TR");
-      document.getElementById("time-days").textContent = totalDays;
-      document.getElementById("time-summary-text").textContent = totalMinutes > 0
-        ? `Bugüne kadar toplam ${totalMinutes.toLocaleString("tr-TR")} dakika (${totalHours.toLocaleString("tr-TR")} saat / ${totalDays} gün) ekran başında izleme yaptın.`
-        : "Henüz izlenen bölüm veya film kaydın bulunmuyor.";
+      // Toplam süreyi kümülatif Gün + Kalan Saat + Kalan Dakika olarak ayrıştır
+      const cumDays = Math.floor(totalMinutes / 1440);
+      const remAfterDays = totalMinutes % 1440;
+      const cumHours = Math.floor(remAfterDays / 60);
+      const cumMinutes = remAfterDays % 60;
+
+      document.getElementById("cum-days").textContent = cumDays.toLocaleString("tr-TR");
+      document.getElementById("cum-hours").textContent = cumHours;
+      document.getElementById("cum-minutes").textContent = cumMinutes;
+      document.getElementById("time-total-badge").textContent = `${totalMinutes.toLocaleString("tr-TR")} dk`;
+      document.getElementById("time-tv-breakdown").textContent = `Diziler: ${Math.round(tvMinutes / 60).toLocaleString("tr-TR")} saat (${totalWatchedEp} bölüm)`;
+      document.getElementById("time-movie-breakdown").textContent = `Filmler: ${Math.round(movieMinutes / 60).toLocaleString("tr-TR")} saat (${movieDone} film)`;
 
       const rated = items.filter(i => (Number(i.rating) || 0) > 0);
       const avgRating = rated.length ? (rated.reduce((s, i) => s + Number(i.rating), 0) / rated.length).toFixed(1) : "0.0";
@@ -1665,7 +1885,6 @@
       document.getElementById("stat-avg-rating").textContent = `${avgRating} ★`;
       document.getElementById("stat-rated-sub").textContent = `${rated.length} puanlı yapım`;
 
-      // Durum Dağılımı Progress Barları
       const total = items.length;
       const groups = [
         { label: "Devam Eden Diziler", count: tvItems.filter(i => computeEffectiveStatus(i) === "watching").length, color: "bg-amber-500" },
@@ -1692,7 +1911,6 @@
         `;
       }).join("");
 
-      // En Çok İzlenen Kategoriler (Türler)
       const genreCounts = {};
       items.forEach(i => {
         const isWatched = i.type === "movie"
@@ -1723,7 +1941,6 @@
           }).join("")
         : `<div class="text-slate-500">İzlediğin yapımlar arttıkça en çok tercih ettiğin kategoriler burada listelenir.</div>`;
 
-      // En Yüksek Puan Verdiklerim
       const topRated = [...rated].sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 6);
       document.getElementById("stat-top-list").innerHTML = topRated.length
         ? topRated.map(i => `
