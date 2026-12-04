@@ -62,14 +62,14 @@
         </div>
       </div>
 
-      <!-- Sağ: Listemde Ara Butonu + Sarı/Turuncu + Ekle + Sarı/Turuncu Ayarlar Çarkı -->
+      <!-- Sağ: [+ Ekle] — [Arama (Ortada, Sarı/Turuncu)] — [Ayarlar (Sarı/Turuncu)] -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btn-toggle-local-search" title="Listemde Ara" class="h-8 w-8 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/80 text-slate-200 flex items-center justify-center transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+        <button id="btn-open-add" class="h-8 px-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-slate-950 font-extrabold text-xs shadow flex items-center gap-1 transition">+ Ekle</button>
+        <button id="btn-toggle-local-search" title="Listemde Ara" class="h-8 w-8 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-slate-950 shadow flex items-center justify-center transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
           </svg>
         </button>
-        <button id="btn-open-add" class="h-8 px-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-slate-950 font-extrabold text-xs shadow flex items-center gap-1 transition">+ Ekle</button>
         <button id="btn-open-settings" title="Ayarlar" class="h-8 w-8 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-slate-950 shadow flex items-center justify-center transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
@@ -81,10 +81,13 @@
 
     <!-- LOCAL SEARCH DRAWER (Sadece Kullanıcının Kendi Listesinde Arar) -->
     <div id="local-search-bar" class="hidden sticky top-[53px] z-20 bg-[#0b1120]/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-2.5">
-      <div class="relative flex items-center">
-        <input id="input-local-search" type="text" placeholder="Kendi listemde dizi veya film ara..." class="w-full pl-3.5 pr-16 py-2 rounded-xl bg-[#111827] border border-amber-500/40 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-500" />
-        <button id="btn-clear-local-search" class="hidden absolute right-8 text-slate-400 hover:text-white text-xs px-1.5">Temizle</button>
-        <button id="btn-close-local-search" class="absolute right-2.5 text-slate-400 hover:text-white text-sm font-bold">✕</button>
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1 flex items-center">
+          <input id="input-local-search" type="text" placeholder="Kendi listemde dizi veya film ara..." class="w-full pl-3.5 pr-8 py-2 rounded-xl bg-[#111827] border border-amber-500/40 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-500" />
+          <button type="button" id="btn-clear-local-search" title="Temizle" class="hidden absolute right-2.5 text-slate-400/60 hover:text-slate-200 text-xs font-bold transition">✕</button>
+        </div>
+        <button type="button" id="btn-exec-local-search" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shrink-0 transition">Ara</button>
+        <button type="button" id="btn-close-local-search" title="Aramayı Kapat" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs font-bold shrink-0">✕</button>
       </div>
       <div id="local-search-results" class="hidden mt-2.5 max-h-72 overflow-y-auto space-y-2"></div>
     </div>
@@ -106,7 +109,7 @@
       <div id="media-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
     </main>
 
-    <!-- VIEW: YENİ (Yayın Tarihi Belli Olan Yeni Sezonlar & Yaklaşan İzleme Listesi Filmleri) -->
+    <!-- VIEW: YENİ -->
     <main id="view-upcoming" class="hidden p-4 space-y-4">
       <div class="flex items-center justify-between gap-2">
         <div>
@@ -122,14 +125,13 @@
 
     <!-- VIEW: PROFIL & ISTATISTIKLER -->
     <main id="view-profile" class="hidden p-4 space-y-4">
-      <!-- Greeting Banner (Adı Düzenle Butonu Kaldırıldı) -->
       <div class="bg-gradient-to-r from-[#111827] to-[#162036] border border-slate-800 rounded-3xl p-5">
         <p class="text-xs text-amber-400 font-semibold">Hoş Geldin</p>
         <h2 id="profile-greeting" class="text-xl sm:text-2xl font-black text-white mt-0.5">Merhaba</h2>
         <p class="text-[11px] text-slate-400 mt-1">Tüm değişikliklerin otomatik olarak bulut hesabına kaydedilir.</p>
       </div>
 
-      <!-- Cumulative Watch Time Hero Card (Toplam XX gün, XX saat, XX dakika) -->
+      <!-- Cumulative Watch Time Hero Card -->
       <div class="bg-gradient-to-br from-[#111827] via-[#131c31] to-[#0f172a] border border-amber-500/25 rounded-3xl p-5 space-y-3 shadow-xl">
         <div class="flex items-center justify-between">
           <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Toplam İzleme Süren</span>
@@ -196,7 +198,6 @@
     <!-- DETAIL MODAL -->
     <div id="detail-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="w-full max-w-2xl bg-[#111827] border border-slate-800 rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[92vh] overflow-y-auto shadow-2xl">
-        <!-- Header Row -->
         <div class="flex items-start gap-3.5">
           <div id="modal-poster-box" class="shrink-0"></div>
           <div class="flex-1 min-w-0">
@@ -212,7 +213,7 @@
             </div>
             <p id="modal-meta" class="text-xs text-slate-400 mt-1"></p>
 
-            <!-- Status Action Pills (Yıldızların Üstünde) -->
+            <!-- Status Action Pills -->
             <div id="modal-status-buttons" class="flex flex-wrap gap-1.5 mt-2.5"></div>
 
             <!-- 5 Star Rating -->
@@ -229,7 +230,7 @@
               <button type="button" data-reaction="awesome" class="rx-btn px-2.5 py-1 rounded-xl bg-slate-800/80 border border-slate-700/80 text-xs text-slate-300 flex items-center gap-1">🙌 Muhteşem</button>
             </div>
 
-            <!-- Bulk Actions (Sadece Diziler İçin Gösterilir; Filmlerde Gizli) -->
+            <!-- Bulk Actions (Sadece Diziler İçin) -->
             <div id="modal-tv-bulk-actions" class="flex flex-wrap gap-1.5 mt-2.5">
               <button type="button" id="btn-mark-all-watched" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Tümünü İzledim</button>
               <button type="button" id="btn-reset-progress" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">Sıfırla</button>
@@ -279,7 +280,10 @@
             <option value="tv">Dizi</option>
             <option value="movie">Film</option>
           </select>
-          <input id="tmdb-query" type="text" placeholder="Orijinal isim yaz (TMDB)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#0b1120] border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+          <div class="relative flex-1 flex items-center">
+            <input id="tmdb-query" type="text" placeholder="Orijinal isim yaz (TMDB)..." class="w-full pl-3.5 pr-8 py-2.5 rounded-xl bg-[#0b1120] border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+            <button type="button" id="btn-clear-tmdb-query" title="Temizle" class="hidden absolute right-2.5 text-slate-400/60 hover:text-slate-200 text-xs font-bold transition">✕</button>
+          </div>
           <button id="btn-tmdb-search" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs">Ara</button>
         </div>
 
@@ -349,7 +353,7 @@
       </div>
     </div>
 
-    <!-- BOTTOM NAV (4 SEKME: PROFİL | DİZİLER | FİLMLER | YENİ — SAYI ROZETLERİ KALDIRILDI) -->
+    <!-- BOTTOM NAV (4 SEKME: PROFİL | DİZİLER | FİLMLER | YENİ) -->
     <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#0b1120]/95 backdrop-blur-md border-t border-slate-800/90">
       <div class="max-w-4xl mx-auto grid grid-cols-4">
         <button data-nav="profile" class="nav-btn py-2.5 flex flex-col items-center gap-1 text-slate-400 text-[11px] font-medium transition">
@@ -655,7 +659,7 @@
       });
     });
 
-    // LOCAL SEARCH IN USER'S OWN ARCHIVE (Üstteki Arama İkonu)
+    // LOCAL SEARCH IN USER'S OWN ARCHIVE (Silik X + Arama Sonucu Gösterilince Kutu Otomatik Temizlenir)
     const localSearchBar = document.getElementById("local-search-bar");
     const localSearchInput = document.getElementById("input-local-search");
     const localSearchResults = document.getElementById("local-search-results");
@@ -665,60 +669,85 @@
       const opening = localSearchBar.classList.contains("hidden");
       localSearchBar.classList.toggle("hidden", !opening);
       if (opening) {
+        localSearchInput.value = "";
+        clearLocalBtn.classList.add("hidden");
+        localSearchResults.classList.add("hidden");
         localSearchInput.focus();
-        renderLocalSearch();
       }
     });
 
     document.getElementById("btn-close-local-search").addEventListener("click", () => {
       localSearchBar.classList.add("hidden");
       localSearchInput.value = "";
+      clearLocalBtn.classList.add("hidden");
       localSearchResults.classList.add("hidden");
     });
 
     clearLocalBtn.addEventListener("click", () => {
       localSearchInput.value = "";
       clearLocalBtn.classList.add("hidden");
-      renderLocalSearch();
+      localSearchResults.classList.add("hidden");
       localSearchInput.focus();
     });
 
     localSearchInput.addEventListener("input", () => {
       clearLocalBtn.classList.toggle("hidden", !localSearchInput.value);
-      renderLocalSearch();
+      renderLocalSearch(localSearchInput.value, false);
     });
 
-    function renderLocalSearch() {
-      const q = localSearchInput.value.trim().toLowerCase();
+    function executeLocalSearch() {
+      const q = localSearchInput.value.trim();
+      if (!q) return;
+      renderLocalSearch(q, true);
+      // Arama yapıldıktan sonra kutu otomatik temizlenir, sonuç ekranı görünür kalır
+      localSearchInput.value = "";
+      clearLocalBtn.classList.add("hidden");
+    }
+
+    document.getElementById("btn-exec-local-search").addEventListener("click", executeLocalSearch);
+    localSearchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        executeLocalSearch();
+      }
+    });
+
+    function renderLocalSearch(rawQuery, keepEmptyMessage) {
+      const q = (rawQuery || "").trim().toLowerCase();
       if (!q) {
-        localSearchResults.classList.add("hidden");
-        localSearchResults.innerHTML = "";
+        if (!keepEmptyMessage) {
+          localSearchResults.classList.add("hidden");
+          localSearchResults.innerHTML = "";
+        }
         return;
       }
       const matches = items.filter(i => (i.title || "").toLowerCase().includes(q));
       localSearchResults.classList.remove("hidden");
 
       if (!matches.length) {
-        localSearchResults.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">Listende "${q}" ile eşleşen yapım bulunamadı.</div>`;
+        localSearchResults.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">Listende "${rawQuery.trim()}" ile eşleşen yapım bulunamadı.</div>`;
         return;
       }
 
-      localSearchResults.innerHTML = matches.map(item => {
-        const vis = getStatusVisuals(item);
-        const poster = item.poster
-          ? `<img src="https://image.tmdb.org/t/p/w185${item.poster}" class="w-10 h-14 object-cover rounded-lg bg-slate-800 shrink-0" />`
-          : `<div class="w-10 h-14 rounded-lg bg-slate-800 flex items-center justify-center text-xs shrink-0">${item.type === "tv" ? "TV" : "Film"}</div>`;
-        return `
-          <div data-local-hit="${item.docId}" class="bg-[#111827] hover:bg-slate-800 border border-slate-800 rounded-xl p-2 flex items-center gap-3 cursor-pointer transition">
-            ${poster}
-            <div class="flex-1 min-w-0">
-              <div class="text-xs font-bold text-white truncate">${item.title}</div>
-              <div class="text-[11px] text-slate-400 mt-0.5">${item.type === "tv" ? "Dizi" : "Film"}${item.year ? " • " + item.year : ""}</div>
+      localSearchResults.innerHTML = `
+        <div class="text-[11px] text-slate-400 font-semibold px-1">"${rawQuery.trim()}" için ${matches.length} sonuç bulundu:</div>
+        ${matches.map(item => {
+          const vis = getStatusVisuals(item);
+          const poster = item.poster
+            ? `<img src="https://image.tmdb.org/t/p/w185${item.poster}" class="w-10 h-14 object-cover rounded-lg bg-slate-800 shrink-0" />`
+            : `<div class="w-10 h-14 rounded-lg bg-slate-800 flex items-center justify-center text-xs shrink-0">${item.type === "tv" ? "TV" : "Film"}</div>`;
+          return `
+            <div data-local-hit="${item.docId}" class="bg-[#111827] hover:bg-slate-800 border border-slate-800 rounded-xl p-2 flex items-center gap-3 cursor-pointer transition">
+              ${poster}
+              <div class="flex-1 min-w-0">
+                <div class="text-xs font-bold text-white truncate">${item.title}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${item.type === "tv" ? "Dizi" : "Film"}${item.year ? " • " + item.year : ""}</div>
+              </div>
+              <span class="shrink-0 text-[10px] font-extrabold px-2 py-0.5 rounded-md ${vis.badgeCls}">${vis.label}</span>
             </div>
-            <span class="shrink-0 text-[10px] font-extrabold px-2 py-0.5 rounded-md ${vis.badgeCls}">${vis.label}</span>
-          </div>
-        `;
-      }).join("");
+          `;
+        }).join("")}
+      `;
     }
 
     localSearchResults.addEventListener("click", (e) => {
@@ -727,6 +756,7 @@
       const item = items.find(i => i.docId === hit.dataset.localHit);
       if (!item) return;
       localSearchBar.classList.add("hidden");
+      localSearchResults.classList.add("hidden");
       openItemDetail(item);
     });
 
@@ -754,7 +784,7 @@
       renderMediaGrid();
     });
 
-    // BOTTOM NAV (4 SEKME: PROFİL | DİZİLER | FİLMLER | YENİ)
+    // BOTTOM NAV
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         currentNav = btn.dataset.nav;
@@ -788,7 +818,7 @@
       });
     });
 
-    // YENİ SEKME: YENİ SEZON BEKLEYEN DİZİLERİN YAYIN TARİHİ + HENÜZ YAYINLANMAMIŞ İZLEME LİSTESİ FİLMLERİNİN YAYIN TARİHİ
+    // YENİ SEKME
     async function refreshUpcomingMetadata() {
       if (!currentUser || !tmdbApiKey) return;
       const loading = document.getElementById("upcoming-loading");
@@ -837,14 +867,12 @@
     function renderUpcomingTab() {
       const todayIso = new Date().toISOString().slice(0, 10);
 
-      // 1. Yeni sezon bekleyen diziler (yayın tarihi belli olanlar)
       const upcomingShows = items.filter(i =>
         i.type === "tv" &&
         computeEffectiveStatus(i) === "new_season" &&
         Boolean(i.nextAirDate)
       );
 
-      // 2. İzleme listesindeki ama henüz yayınlanmamış filmler (yayın tarihi bugün veya sonrası belli olanlar)
       const upcomingMovies = items.filter(i =>
         i.type === "movie" &&
         computeEffectiveStatus(i) === "watchlist" &&
@@ -904,7 +932,7 @@
       if (item) openItemDetail(item);
     });
 
-    // RENDER 3-COLUMN GRID + ÖZEL SIRALAMA KURALLARI
+    // RENDER 3-COLUMN GRID
     function renderMediaGrid() {
       if (currentNav === "profile" || currentNav === "upcoming") return;
       const type = currentNav;
@@ -1125,7 +1153,6 @@
       }
     }
 
-    // OPEN DETAIL MODAL
     document.getElementById("media-grid").addEventListener("click", (e) => {
       const card = e.target.closest("[data-open-detail]");
       if (!card) return;
@@ -1162,7 +1189,6 @@
         ? `${item.year || "Film"}${item.runtime ? " • " + item.runtime + " dk" : ""}${item.collectionName ? " • " + item.collectionName : ""}`
         : `${item.year || ""}${item.year ? " • " : ""}${item.totalSeasons || 1} Sezon • ${watchedCount}/${totalEp} Bölüm (%${pct})${item.runtime ? " • ~" + item.runtime + " dk/bölüm" : ""}`;
 
-      // Status Buttons (Yıldızların Üstünde)
       const stContainer = document.getElementById("modal-status-buttons");
       if (isMovie) {
         const isWatched = effStatus === "completed";
@@ -1177,13 +1203,11 @@
           : `<button type="button" data-set-status="dropped" class="st-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-rose-950/90 border border-rose-800/70 hover:bg-rose-700 text-rose-200 hover:text-white">⏸ Diziyi Bıraktım</button>`;
       }
 
-      // Stars
       const r = Number(item.rating) || 0;
       document.getElementById("modal-stars").innerHTML = [1, 2, 3, 4, 5].map(n =>
         `<button type="button" data-rate="${n}" class="text-lg ${n <= r ? "text-amber-400" : "text-slate-600"} hover:scale-110 transition">★</button>`
       ).join("");
 
-      // Reactions
       document.querySelectorAll(".rx-btn").forEach(btn => {
         const active = item.reaction === btn.dataset.reaction;
         btn.className = active
@@ -1237,7 +1261,6 @@
       }
     }
 
-    // Modal Interactions (Otomatik arka plan bulut kaydı)
     document.getElementById("modal-stars").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-rate]");
       if (!btn || !activeItem) return;
@@ -1278,7 +1301,6 @@
       await saveActiveItem({ watchedList: allKeys, status: nextStatus });
     });
 
-    // SIFIRLAMA ONAYI
     document.getElementById("btn-reset-progress").addEventListener("click", () => {
       if (!activeItem || activeItem.type !== "tv") return;
       openConfirmDialog({
@@ -1294,7 +1316,6 @@
       });
     });
 
-    // SİLME ONAYI
     document.getElementById("btn-delete-item").addEventListener("click", () => {
       if (!activeItem) return;
       openConfirmDialog({
@@ -1325,7 +1346,7 @@
       });
     });
 
-    // Season Tab & Episode Checklist (SAF ORİJİNAL BÖLÜM ADLARI - en-US)
+    // Season Tab & Episode Checklist
     document.getElementById("modal-season-tabs").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-select-season]");
       if (!btn || !activeItem) return;
@@ -1445,7 +1466,6 @@
       }).join("");
     }
 
-    // BÖLÜM İŞARETLEME & ORTADAN TIKLANINCA ÖNCEKİ BÖLÜMLERİ SORMA
     document.getElementById("modal-episode-list").addEventListener("click", (e) => {
       const row = e.target.closest("[data-toggle-ep]");
       if (!row || !activeItem) return;
@@ -1491,7 +1511,20 @@
       }
     });
 
-    // ADD MODAL (+ EKLE)
+    // ADD MODAL (+ EKLE) + SİLİK X + ARAMA YAPINCA OTOMATİK TEMİZLEME
+    const tmdbQueryInput = document.getElementById("tmdb-query");
+    const clearTmdbBtn = document.getElementById("btn-clear-tmdb-query");
+
+    tmdbQueryInput.addEventListener("input", () => {
+      clearTmdbBtn.classList.toggle("hidden", !tmdbQueryInput.value);
+    });
+
+    clearTmdbBtn.addEventListener("click", () => {
+      tmdbQueryInput.value = "";
+      clearTmdbBtn.classList.add("hidden");
+      tmdbQueryInput.focus();
+    });
+
     function syncAddModalManualFields() {
       const isMovie = document.getElementById("add-type-select").value === "movie";
       document.getElementById("manual-tv-row").classList.toggle("hidden", isMovie);
@@ -1506,7 +1539,8 @@
     document.getElementById("btn-open-add").addEventListener("click", () => {
       document.getElementById("add-type-select").value = currentNav === "movie" ? "movie" : "tv";
       syncAddModalManualFields();
-      document.getElementById("tmdb-query").value = "";
+      tmdbQueryInput.value = "";
+      clearTmdbBtn.classList.add("hidden");
       document.getElementById("manual-title").value = "";
       document.getElementById("manual-total-ep").value = "";
       document.getElementById("manual-movie-title").value = "";
@@ -1521,15 +1555,20 @@
     });
 
     async function searchTmdb() {
-      const q = document.getElementById("tmdb-query").value.trim();
+      const q = tmdbQueryInput.value.trim();
       const type = document.getElementById("add-type-select").value;
       const resultsDiv = document.getElementById("tmdb-results");
       if (!q) return;
+
+      // Arama tetiklenince search box otomatik temizlenir, sonuç ekranı açılır
+      tmdbQueryInput.value = "";
+      clearTmdbBtn.classList.add("hidden");
+
       if (!tmdbApiKey) {
         resultsDiv.innerHTML = `<div class="p-3 rounded-xl bg-amber-950/60 border border-amber-800 text-xs text-amber-200">Önce sağ üstteki ayarlar butonundan TMDB API anahtarını kaydetmelisin.</div>`;
         return;
       }
-      resultsDiv.innerHTML = `<div class="text-xs text-slate-400 text-center py-8">Aranıyor...</div>`;
+      resultsDiv.innerHTML = `<div class="text-xs text-slate-400 text-center py-8">"${q}" aranıyor...</div>`;
       try {
         const res = await fetch(`https://api.themoviedb.org/3/search/${type}?api_key=${encodeURIComponent(tmdbApiKey)}&language=en-US&query=${encodeURIComponent(q)}`);
         const data = await res.json();
@@ -1539,53 +1578,59 @@
         }
         const list = (data.results || []).slice(0, 15);
         if (!list.length) {
-          resultsDiv.innerHTML = `<div class="text-xs text-slate-500 text-center py-8">Sonuç bulunamadı.</div>`;
+          resultsDiv.innerHTML = `<div class="text-xs text-slate-500 text-center py-8">"${q}" için sonuç bulunamadı.</div>`;
           return;
         }
-        resultsDiv.innerHTML = list.map(r => {
-          const origTitle = r.original_name || r.original_title || r.name || r.title;
-          const year = (r.first_air_date || r.release_date || "").slice(0, 4);
-          const itemId = `${type}_${r.id}`;
-          const existing = items.find(i => i.docId === itemId);
-          const poster = r.poster_path
-            ? `<img src="https://image.tmdb.org/t/p/w185${r.poster_path}" class="w-12 h-18 object-cover rounded-lg bg-slate-800 shrink-0" />`
-            : `<div class="w-12 h-18 rounded-lg bg-slate-800 flex items-center justify-center text-xs shrink-0">${type === "tv" ? "TV" : "Film"}</div>`;
+        resultsDiv.innerHTML = `
+          <div class="text-[11px] text-slate-400 font-semibold px-1">"${q}" arama sonuçları:</div>
+          ${list.map(r => {
+            const origTitle = r.original_name || r.original_title || r.name || r.title;
+            const year = (r.first_air_date || r.release_date || "").slice(0, 4);
+            const itemId = `${type}_${r.id}`;
+            const existing = items.find(i => i.docId === itemId);
+            const poster = r.poster_path
+              ? `<img src="https://image.tmdb.org/t/p/w185${r.poster_path}" class="w-12 h-18 object-cover rounded-lg bg-slate-800 shrink-0" />`
+              : `<div class="w-12 h-18 rounded-lg bg-slate-800 flex items-center justify-center text-xs shrink-0">${type === "tv" ? "TV" : "Film"}</div>`;
 
-          let actionBtns = "";
-          if (existing) {
-            actionBtns = `<span class="px-3 py-1.5 rounded-xl bg-emerald-700/50 text-emerald-200 text-xs font-extrabold shrink-0">Listede ✓</span>`;
-          } else if (type === "movie") {
-            actionBtns = `
-              <div class="flex flex-col gap-1.5 shrink-0">
-                <button data-add-tmdb-id="${r.id}" data-add-tmdb-type="movie" data-add-status="watchlist" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold">+ İzleme Listesi</button>
-                <button data-add-tmdb-id="${r.id}" data-add-tmdb-type="movie" data-add-status="completed" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold">✓ İzlendi</button>
+            let actionBtns = "";
+            if (existing) {
+              actionBtns = `<span class="px-3 py-1.5 rounded-xl bg-emerald-700/50 text-emerald-200 text-xs font-extrabold shrink-0">Listede ✓</span>`;
+            } else if (type === "movie") {
+              actionBtns = `
+                <div class="flex flex-col gap-1.5 shrink-0">
+                  <button data-add-tmdb-id="${r.id}" data-add-tmdb-type="movie" data-add-status="watchlist" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold">+ İzleme Listesi</button>
+                  <button data-add-tmdb-id="${r.id}" data-add-tmdb-type="movie" data-add-status="completed" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold">✓ İzlendi</button>
+                </div>
+              `;
+            } else {
+              actionBtns = `
+                <button data-add-tmdb-id="${r.id}" data-add-tmdb-type="tv" data-add-status="watchlist" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shrink-0">+ Ekle</button>
+              `;
+            }
+
+            return `
+              <div class="bg-[#0b1120] border border-slate-800 rounded-2xl p-2.5 flex gap-3 items-center">
+                ${poster}
+                <div class="flex-1 min-w-0">
+                  <h4 class="text-xs font-bold text-white truncate">${origTitle}</h4>
+                  <p class="text-[11px] text-slate-400 mt-0.5">${year || "Tarih yok"}${r.vote_average ? " • ★ " + r.vote_average.toFixed(1) : ""}</p>
+                </div>
+                ${actionBtns}
               </div>
             `;
-          } else {
-            actionBtns = `
-              <button data-add-tmdb-id="${r.id}" data-add-tmdb-type="tv" data-add-status="watchlist" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shrink-0">+ Ekle</button>
-            `;
-          }
-
-          return `
-            <div class="bg-[#0b1120] border border-slate-800 rounded-2xl p-2.5 flex gap-3 items-center">
-              ${poster}
-              <div class="flex-1 min-w-0">
-                <h4 class="text-xs font-bold text-white truncate">${origTitle}</h4>
-                <p class="text-[11px] text-slate-400 mt-0.5">${year || "Tarih yok"}${r.vote_average ? " • ★ " + r.vote_average.toFixed(1) : ""}</p>
-              </div>
-              ${actionBtns}
-            </div>
-          `;
-        }).join("");
+          }).join("")}
+        `;
       } catch (err) {
         resultsDiv.innerHTML = `<div class="text-xs text-rose-400">Hata: ${err.message}</div>`;
       }
     }
 
     document.getElementById("btn-tmdb-search").addEventListener("click", searchTmdb);
-    document.getElementById("tmdb-query").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") searchTmdb();
+    tmdbQueryInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        searchTmdb();
+      }
     });
 
     // Add from TMDB
@@ -1833,7 +1878,7 @@
       }
     });
 
-    // PROFILE & STATISTICS RENDERER (Kümülatif Gün + Saat + Dakika)
+    // PROFILE & STATISTICS RENDERER
     function renderProfileStats() {
       updateGreetingUI();
 
@@ -1861,7 +1906,6 @@
 
       const totalMinutes = tvMinutes + movieMinutes;
 
-      // Toplam süreyi kümülatif Gün + Kalan Saat + Kalan Dakika olarak ayrıştır
       const cumDays = Math.floor(totalMinutes / 1440);
       const remAfterDays = totalMinutes % 1440;
       const cumHours = Math.floor(remAfterDays / 60);
