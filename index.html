@@ -79,7 +79,7 @@
       </div>
     </header>
 
-    <!-- LOCAL SEARCH DRAWER (Sadece Kullanıcının Kendi Listesinde Arar) -->
+    <!-- LOCAL SEARCH DRAWER -->
     <div id="local-search-bar" class="hidden sticky top-[53px] z-20 bg-[#0b1120]/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-2.5">
       <div class="flex items-center gap-2">
         <div class="relative flex-1 flex items-center">
@@ -131,24 +131,46 @@
         <p class="text-[11px] text-slate-400 mt-1">Tüm değişikliklerin otomatik olarak bulut hesabına kaydedilir.</p>
       </div>
 
-      <!-- Cumulative Watch Time Hero Card -->
+      <!-- Watch Time Hero Card: Dizi ve Film Ayrı Satırlarda + Altta Daha Küçük Toplam -->
       <div class="bg-gradient-to-br from-[#111827] via-[#131c31] to-[#0f172a] border border-amber-500/25 rounded-3xl p-5 space-y-3 shadow-xl">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Toplam İzleme Süren</span>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">İzleme Süren</span>
           <span id="time-total-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">0 dk</span>
         </div>
 
-        <p class="text-base sm:text-lg font-bold text-slate-200 leading-relaxed">
-          Bugüne kadar toplam
-          <span id="cum-days" class="text-2xl sm:text-3xl font-black text-amber-400">0</span> <span class="text-white font-extrabold">gün,</span>
-          <span id="cum-hours" class="text-2xl sm:text-3xl font-black text-emerald-400">0</span> <span class="text-white font-extrabold">saat,</span>
-          <span id="cum-minutes" class="text-2xl sm:text-3xl font-black text-sky-400">0</span> <span class="text-white font-extrabold">dakika</span>
-          dizi ve film izlediniz.
-        </p>
+        <div class="space-y-2">
+          <!-- Satır 1: Diziler -->
+          <div class="flex items-center gap-2.5 bg-[#0b1120]/80 border border-slate-800/80 rounded-2xl px-3.5 py-2.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+            <p class="text-sm sm:text-base font-bold text-slate-200 leading-snug">
+              <span id="tv-cum-days" class="text-lg sm:text-xl font-black text-amber-400">0</span> <span class="text-white font-extrabold">gün,</span>
+              <span id="tv-cum-hours" class="text-lg sm:text-xl font-black text-amber-400">0</span> <span class="text-white font-extrabold">saat,</span>
+              <span id="tv-cum-minutes" class="text-lg sm:text-xl font-black text-amber-400">0</span> <span class="text-white font-extrabold">dakika</span>
+              dizi izlediniz.
+            </p>
+          </div>
 
-        <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
-          <span id="time-tv-breakdown">Diziler: 0 sa</span>
-          <span id="time-movie-breakdown">Filmler: 0 sa</span>
+          <!-- Satır 2: Filmler -->
+          <div class="flex items-center gap-2.5 bg-[#0b1120]/80 border border-slate-800/80 rounded-2xl px-3.5 py-2.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <p class="text-sm sm:text-base font-bold text-slate-200 leading-snug">
+              <span id="mv-cum-days" class="text-lg sm:text-xl font-black text-emerald-400">0</span> <span class="text-white font-extrabold">gün,</span>
+              <span id="mv-cum-hours" class="text-lg sm:text-xl font-black text-emerald-400">0</span> <span class="text-white font-extrabold">saat,</span>
+              <span id="mv-cum-minutes" class="text-lg sm:text-xl font-black text-emerald-400">0</span> <span class="text-white font-extrabold">dakika</span>
+              film izlediniz.
+            </p>
+          </div>
+        </div>
+
+        <!-- Altta Daha Küçük Toplam Satırı -->
+        <div class="pt-2 border-t border-slate-800/80 text-center">
+          <p class="text-xs text-slate-400">
+            Toplam:
+            <span id="cum-days" class="font-extrabold text-sky-400">0</span> gün,
+            <span id="cum-hours" class="font-extrabold text-sky-400">0</span> saat,
+            <span id="cum-minutes" class="font-extrabold text-sky-400">0</span> dakika
+            dizi ve film izlediniz.
+          </p>
         </div>
       </div>
 
@@ -176,10 +198,31 @@
         </div>
       </div>
 
-      <!-- Status Distribution Progress Bars -->
-      <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h3 class="text-sm font-bold text-white">Durum Dağılımı</h3>
-        <div id="stat-bars" class="space-y-3 text-xs"></div>
+      <!-- Cafcaflı Ayrı Dizi & Film Pasta (Donut) Grafikleri -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Dizi Durum Dağılımı Donut -->
+        <div class="bg-gradient-to-b from-[#111827] to-[#0f172a] border border-slate-800 rounded-3xl p-5 space-y-4 shadow-lg">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-white">Dizi Durum Dağılımı</h3>
+            <span id="tv-donut-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">0 Dizi</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div id="tv-donut-chart" class="shrink-0"></div>
+            <div id="tv-donut-legend" class="flex-1 space-y-2 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Film Durum Dağılımı Donut -->
+        <div class="bg-gradient-to-b from-[#111827] to-[#0f172a] border border-slate-800 rounded-3xl p-5 space-y-4 shadow-lg">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-white">Film Durum Dağılımı</h3>
+            <span id="movie-donut-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">0 Film</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div id="movie-donut-chart" class="shrink-0"></div>
+            <div id="movie-donut-legend" class="flex-1 space-y-2 text-xs"></div>
+          </div>
+        </div>
       </div>
 
       <!-- Favorite / Most Watched Categories -->
@@ -353,7 +396,7 @@
       </div>
     </div>
 
-    <!-- BOTTOM NAV (4 SEKME: PROFİL | DİZİLER | FİLMLER | YENİ) -->
+    <!-- BOTTOM NAV -->
     <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#0b1120]/95 backdrop-blur-md border-t border-slate-800/90">
       <div class="max-w-4xl mx-auto grid grid-cols-4">
         <button data-nav="profile" class="nav-btn py-2.5 flex flex-col items-center gap-1 text-slate-400 text-[11px] font-medium transition">
@@ -560,6 +603,15 @@
       return `${Number(parts[2])} ${months[mIdx] || parts[1]} ${parts[0]}`;
     }
 
+    function splitMinutesToDHM(totalMins) {
+      const safe = Math.max(0, Math.round(totalMins || 0));
+      const days = Math.floor(safe / 1440);
+      const rem = safe % 1440;
+      const hours = Math.floor(rem / 60);
+      const minutes = rem % 60;
+      return { days, hours, minutes };
+    }
+
     let toastTimer = null;
     function showToast(text) {
       const el = document.getElementById("toast-banner");
@@ -659,7 +711,7 @@
       });
     });
 
-    // LOCAL SEARCH IN USER'S OWN ARCHIVE (Silik X + Arama Sonucu Gösterilince Kutu Otomatik Temizlenir)
+    // LOCAL SEARCH IN USER'S OWN ARCHIVE
     const localSearchBar = document.getElementById("local-search-bar");
     const localSearchInput = document.getElementById("input-local-search");
     const localSearchResults = document.getElementById("local-search-results");
@@ -699,7 +751,6 @@
       const q = localSearchInput.value.trim();
       if (!q) return;
       renderLocalSearch(q, true);
-      // Arama yapıldıktan sonra kutu otomatik temizlenir, sonuç ekranı görünür kalır
       localSearchInput.value = "";
       clearLocalBtn.classList.add("hidden");
     }
@@ -812,48 +863,81 @@
           renderMediaGrid();
         } else if (currentNav === "upcoming") {
           renderUpcomingTab();
+          // Sekme açıldığında TMDB'den yayın tarihlerini otomatik kontrol et
+          refreshUpcomingMetadata();
         } else {
           renderProfileStats();
         }
       });
     });
 
-    // YENİ SEKME
+    // YENİ SEKME: HEM TMDB CANLI SORGULAMA HEM AKILLI TARİH TESPİTİ
     async function refreshUpcomingMetadata() {
       if (!currentUser || !tmdbApiKey) return;
       const loading = document.getElementById("upcoming-loading");
       loading.classList.remove("hidden");
 
       const todayIso = new Date().toISOString().slice(0, 10);
-      const targets = items.filter(i => {
-        if (i.type === "tv" && computeEffectiveStatus(i) === "new_season" && i.tmdbId) return true;
-        if (i.type === "movie" && computeEffectiveStatus(i) === "watchlist" && i.tmdbId) {
-          return !i.releaseDate || i.releaseDate >= todayIso;
-        }
-        return false;
-      });
 
-      for (const item of targets) {
+      // Kontrol edilecek diziler (yeni sezon bekleyenler veya tamamlanmış görünüp aslında devam edenler)
+      const tvTargets = items.filter(i => i.type === "tv" && i.tmdbId && i.status !== "dropped");
+      // Kontrol edilecek izleme listesindeki filmler
+      const movieTargets = items.filter(i => i.type === "movie" && i.tmdbId && computeEffectiveStatus(i) === "watchlist");
+
+      for (const item of tvTargets) {
         try {
-          if (item.type === "tv") {
-            const res = await fetch(`https://api.themoviedb.org/3/tv/${item.tmdbId}?api_key=${encodeURIComponent(tmdbApiKey)}&language=en-US`);
-            const d = await res.json();
-            const nextAir = d.next_episode_to_air ? (d.next_episode_to_air.air_date || "") : "";
-            const nextSeasonNum = d.next_episode_to_air ? d.next_episode_to_air.season_number : null;
-            await setDoc(doc(db, "users", currentUser.uid, "watchlist", item.docId), {
-              nextAirDate: nextAir,
-              nextSeasonNumber: nextSeasonNum,
-              inProduction: Boolean(d.in_production)
-            }, { merge: true });
-          } else {
-            const res = await fetch(`https://api.themoviedb.org/3/movie/${item.tmdbId}?api_key=${encodeURIComponent(tmdbApiKey)}&language=en-US`);
-            const d = await res.json();
-            if (d.release_date) {
-              await setDoc(doc(db, "users", currentUser.uid, "watchlist", item.docId), {
-                releaseDate: d.release_date,
-                year: d.release_date.slice(0, 4)
-              }, { merge: true });
+          const res = await fetch(`https://api.themoviedb.org/3/tv/${item.tmdbId}?api_key=${encodeURIComponent(tmdbApiKey)}&language=en-US`);
+          const d = await res.json();
+          let nextAir = d.next_episode_to_air ? (d.next_episode_to_air.air_date || "") : "";
+          let nextSeasonNum = d.next_episode_to_air ? d.next_episode_to_air.season_number : null;
+
+          // Eğer next_episode_to_air boşsa, seasons dizisi içindeki gelecek tarihli ilk sezona bak
+          if (!nextAir && Array.isArray(d.seasons)) {
+            const futureSeason = d.seasons.find(s => s.season_number > 0 && s.air_date && s.air_date >= todayIso);
+            if (futureSeason) {
+              nextAir = futureSeason.air_date;
+              nextSeasonNum = futureSeason.season_number;
             }
+          }
+
+          const validSeasons = (d.seasons || []).filter(s => s.season_number > 0);
+          const seasonCounts = item.seasonCounts || {};
+          validSeasons.forEach(s => { seasonCounts[s.season_number] = s.episode_count; });
+
+          await setDoc(doc(db, "users", currentUser.uid, "watchlist", item.docId), {
+            nextAirDate: nextAir,
+            nextSeasonNumber: nextSeasonNum,
+            inProduction: Boolean(d.in_production),
+            totalSeasons: validSeasons.length || d.number_of_seasons || item.totalSeasons || 1,
+            totalEpisodes: d.number_of_episodes || item.totalEpisodes || 1,
+            seasonCounts
+          }, { merge: true });
+        } catch (_) {}
+      }
+
+      for (const item of movieTargets) {
+        try {
+          const res = await fetch(`https://api.themoviedb.org/3/movie/${item.tmdbId}?api_key=${encodeURIComponent(tmdbApiKey)}&language=en-US`);
+          const d = await res.json();
+          // Türkiye vizyon tarihi varsa öncelikle onu al, yoksa genel release_date kullan
+          let bestReleaseDate = d.release_date || "";
+          try {
+            const relRes = await fetch(`https://api.themoviedb.org/3/movie/${item.tmdbId}/release_dates?api_key=${encodeURIComponent(tmdbApiKey)}`);
+            const relData = await relRes.json();
+            const trBlock = (relData.results || []).find(r => r.iso_3166_1 === "TR");
+            if (trBlock && Array.isArray(trBlock.release_dates) && trBlock.release_dates.length) {
+              const theatrical = trBlock.release_dates.find(x => x.type === 3 || x.type === 4) || trBlock.release_dates[0];
+              if (theatrical && theatrical.release_date) {
+                bestReleaseDate = theatrical.release_date.slice(0, 10);
+              }
+            }
+          } catch (_) {}
+
+          if (bestReleaseDate) {
+            await setDoc(doc(db, "users", currentUser.uid, "watchlist", item.docId), {
+              releaseDate: bestReleaseDate,
+              year: bestReleaseDate.slice(0, 4)
+            }, { merge: true });
           }
         } catch (_) {}
       }
@@ -867,12 +951,15 @@
     function renderUpcomingTab() {
       const todayIso = new Date().toISOString().slice(0, 10);
 
+      // 1. Yeni sezon bekleyen diziler (yayın tarihi belli olanlar)
       const upcomingShows = items.filter(i =>
         i.type === "tv" &&
         computeEffectiveStatus(i) === "new_season" &&
-        Boolean(i.nextAirDate)
+        Boolean(i.nextAirDate) &&
+        i.nextAirDate >= todayIso
       );
 
+      // 2. İzleme listesindeki ama henüz yayınlanmamış filmler (yayın tarihi bugün veya sonrası olanlar)
       const upcomingMovies = items.filter(i =>
         i.type === "movie" &&
         computeEffectiveStatus(i) === "watchlist" &&
@@ -890,7 +977,7 @@
         container.innerHTML = `
           <div class="bg-[#111827] border border-slate-800 rounded-2xl p-6 text-center space-y-2">
             <p class="text-sm font-bold text-slate-300">Şu an yayın tarihi açıklanmış yeni sezon veya yaklaşan film bulunmuyor.</p>
-            <p class="text-xs text-slate-500">Yeni sezon bekleyen dizilerin veya vizyon tarihi açıklanan izleme listesi filmlerinin tarihi TMDB'de duyurulduğunda otomatik burada listelenir.</p>
+            <p class="text-xs text-slate-500">Yeni sezon bekleyen dizilerinin veya henüz vizyona girmemiş izleme listesi filmlerinin yayın tarihi TMDB'de açıklandığında burada görünür.</p>
           </div>
         `;
         return;
@@ -903,7 +990,7 @@
         const countdownLabel = diffDays <= 0 ? "Bugün Yayında!" : `${diffDays} gün kaldı`;
         const subTitle = isTv
           ? `${item.nextSeasonNumber ? item.nextSeasonNumber + ". Sezon Başlangıcı" : "Yeni Sezon"} • Yayın Tarihi: ${formattedDate}`
-          : `Vizyon Tarihi: ${formattedDate}`;
+          : `Yayın Tarihi: ${formattedDate}`;
 
         const poster = item.poster
           ? `<img src="https://image.tmdb.org/t/p/w185${item.poster}" class="w-14 h-20 object-cover rounded-xl bg-slate-800 shrink-0" />`
@@ -932,7 +1019,7 @@
       if (item) openItemDetail(item);
     });
 
-    // RENDER 3-COLUMN GRID
+    // RENDER 3-COLUMN GRID + YENİ DİZİ SIRALAMA ÖNCELİĞİ
     function renderMediaGrid() {
       if (currentNav === "profile" || currentNav === "upcoming") return;
       const type = currentNav;
@@ -943,7 +1030,13 @@
       }
 
       if (type === "tv") {
-        const tvOrder = { watching: 1, dropped: 2, new_season: 3, completed: 4, watchlist: 5 };
+        // Diziler "Tümü" Sıralama Önceliği:
+        // 1. Devam Edenler (watching)
+        // 2. İzleme Listesi / Başlanmamış Diziler (watchlist)
+        // 3. İptal / Bırakılanlar (dropped)
+        // 4. Yeni Sezon Bekleyenler (new_season)
+        // 5. Tamamlananlar (completed)
+        const tvOrder = { watching: 1, watchlist: 2, dropped: 3, new_season: 4, completed: 5 };
         filtered.sort((a, b) => {
           const sa = tvOrder[computeEffectiveStatus(a)] || 9;
           const sb = tvOrder[computeEffectiveStatus(b)] || 9;
@@ -1110,6 +1203,7 @@
     async function syncTvProductionStatus(item) {
       if (!currentUser || !tmdbApiKey || !item || item.type !== "tv" || !item.tmdbId) return;
       try {
+        const todayIso = new Date().toISOString().slice(0, 10);
         const res = await fetch(`https://api.themoviedb.org/3/tv/${item.tmdbId}?api_key=${encodeURIComponent(tmdbApiKey)}&language=en-US`);
         const d = await res.json();
         if (typeof d.in_production === "boolean") {
@@ -1117,8 +1211,16 @@
           const seasonCounts = item.seasonCounts || {};
           validSeasons.forEach(s => { seasonCounts[s.season_number] = s.episode_count; });
 
-          const nextAirDate = d.next_episode_to_air ? (d.next_episode_to_air.air_date || "") : "";
-          const nextSeasonNumber = d.next_episode_to_air ? d.next_episode_to_air.season_number : null;
+          let nextAirDate = d.next_episode_to_air ? (d.next_episode_to_air.air_date || "") : "";
+          let nextSeasonNumber = d.next_episode_to_air ? d.next_episode_to_air.season_number : null;
+
+          if (!nextAirDate && Array.isArray(d.seasons)) {
+            const futureSeason = d.seasons.find(s => s.season_number > 0 && s.air_date && s.air_date >= todayIso);
+            if (futureSeason) {
+              nextAirDate = futureSeason.air_date;
+              nextSeasonNumber = futureSeason.season_number;
+            }
+          }
 
           const patch = {
             title: d.original_name || d.name || item.title,
@@ -1511,7 +1613,7 @@
       }
     });
 
-    // ADD MODAL (+ EKLE) + SİLİK X + ARAMA YAPINCA OTOMATİK TEMİZLEME
+    // ADD MODAL (+ EKLE)
     const tmdbQueryInput = document.getElementById("tmdb-query");
     const clearTmdbBtn = document.getElementById("btn-clear-tmdb-query");
 
@@ -1560,7 +1662,6 @@
       const resultsDiv = document.getElementById("tmdb-results");
       if (!q) return;
 
-      // Arama tetiklenince search box otomatik temizlenir, sonuç ekranı açılır
       tmdbQueryInput.value = "";
       clearTmdbBtn.classList.add("hidden");
 
@@ -1646,6 +1747,7 @@
       const chosenStatus = btn.dataset.addStatus || "watchlist";
 
       try {
+        const todayIso = new Date().toISOString().slice(0, 10);
         const [origRes, trRes] = await Promise.all([
           fetch(`https://api.themoviedb.org/3/${type}/${tmdbId}?api_key=${encodeURIComponent(tmdbApiKey)}&language=en-US`),
           fetch(`https://api.themoviedb.org/3/${type}/${tmdbId}?api_key=${encodeURIComponent(tmdbApiKey)}&language=tr-TR`)
@@ -1665,7 +1767,7 @@
         const originalLanguage = d.original_language || "";
         const originCountry = Array.isArray(d.origin_country) ? d.origin_country : [];
         const originalTitle = d.original_name || d.original_title || d.name || d.title;
-        const releaseDate = d.first_air_date || d.release_date || "";
+        let releaseDate = d.first_air_date || d.release_date || "";
         const genres = Array.isArray(dTr.genres) && dTr.genres.length
           ? dTr.genres.map(g => g.name)
           : (Array.isArray(d.genres) ? d.genres.map(g => g.name) : []);
@@ -1679,12 +1781,31 @@
           inProduction = Boolean(d.in_production);
           nextAirDate = d.next_episode_to_air ? (d.next_episode_to_air.air_date || "") : "";
           nextSeasonNumber = d.next_episode_to_air ? d.next_episode_to_air.season_number : null;
+          if (!nextAirDate && Array.isArray(d.seasons)) {
+            const futureSeason = d.seasons.find(s => s.season_number > 0 && s.air_date && s.air_date >= todayIso);
+            if (futureSeason) {
+              nextAirDate = futureSeason.air_date;
+              nextSeasonNumber = futureSeason.season_number;
+            }
+          }
         } else {
           runtime = d.runtime || 120;
           if (d.belongs_to_collection && d.belongs_to_collection.id) {
             collectionId = Number(d.belongs_to_collection.id);
             collectionName = d.belongs_to_collection.name || "";
           }
+          // Türkiye vizyon tarihi varsa yakala
+          try {
+            const relRes = await fetch(`https://api.themoviedb.org/3/movie/${tmdbId}/release_dates?api_key=${encodeURIComponent(tmdbApiKey)}`);
+            const relData = await relRes.json();
+            const trBlock = (relData.results || []).find(r => r.iso_3166_1 === "TR");
+            if (trBlock && Array.isArray(trBlock.release_dates) && trBlock.release_dates.length) {
+              const theatrical = trBlock.release_dates.find(x => x.type === 3 || x.type === 4) || trBlock.release_dates[0];
+              if (theatrical && theatrical.release_date) {
+                releaseDate = theatrical.release_date.slice(0, 10);
+              }
+            }
+          } catch (_) {}
         }
 
         const itemId = `${type}_${tmdbId}`;
@@ -1878,6 +1999,73 @@
       }
     });
 
+    // CAFCAFLI SVG PASTA (DONUT) GRAFİĞİ OLUŞTURUCU
+    function renderDonutWidget({ chartElId, legendElId, badgeElId, unitLabel, segments }) {
+      const chartEl = document.getElementById(chartElId);
+      const legendEl = document.getElementById(legendElId);
+      const badgeEl = document.getElementById(badgeElId);
+
+      const total = segments.reduce((sum, s) => sum + s.count, 0);
+      badgeEl.textContent = `${total} ${unitLabel}`;
+
+      const size = 128;
+      const strokeWidth = 16;
+      const radius = (size - strokeWidth) / 2;
+      const circumference = 2 * Math.PI * radius;
+
+      if (total === 0) {
+        chartEl.innerHTML = `
+          <div class="relative w-32 h-32 flex items-center justify-center">
+            <svg class="w-32 h-32 -rotate-90" viewBox="0 0 ${size} ${size}">
+              <circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="transparent" stroke="#1e293b" stroke-width="${strokeWidth}" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span class="text-xl font-black text-slate-500">0</span>
+              <span class="text-[10px] text-slate-500">${unitLabel}</span>
+            </div>
+          </div>
+        `;
+      } else {
+        let accumulated = 0;
+        const circles = segments
+          .filter(s => s.count > 0)
+          .map(s => {
+            const sliceLen = (s.count / total) * circumference;
+            const dashArray = `${Math.max(0, sliceLen - 2)} ${circumference}`;
+            const dashOffset = -accumulated;
+            accumulated += sliceLen;
+            return `<circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="transparent" stroke="${s.hex}" stroke-width="${strokeWidth}" stroke-dasharray="${dashArray}" stroke-dashoffset="${dashOffset}" stroke-linecap="round" />`;
+          })
+          .join("");
+
+        chartEl.innerHTML = `
+          <div class="relative w-32 h-32 flex items-center justify-center">
+            <svg class="w-32 h-32 -rotate-90 drop-shadow-[0_0_12px_rgba(245,158,11,0.18)]" viewBox="0 0 ${size} ${size}">
+              <circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="transparent" stroke="#1e293b" stroke-width="${strokeWidth}" />
+              ${circles}
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span class="text-2xl font-black text-white leading-none">${total}</span>
+              <span class="text-[10px] font-bold text-slate-400 mt-1">${unitLabel}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      legendEl.innerHTML = segments.map(s => {
+        const pct = total ? Math.round((s.count / total) * 100) : 0;
+        return `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${s.hex}; box-shadow: 0 0 8px ${s.hex}80;"></span>
+              <span class="text-slate-300 font-medium truncate">${s.label}</span>
+            </div>
+            <span class="text-slate-200 font-extrabold shrink-0">${s.count} <span class="text-slate-500 font-normal">(%${pct})</span></span>
+          </div>
+        `;
+      }).join("");
+    }
+
     // PROFILE & STATISTICS RENDERER
     function renderProfileStats() {
       updateGreetingUI();
@@ -1906,17 +2094,23 @@
 
       const totalMinutes = tvMinutes + movieMinutes;
 
-      const cumDays = Math.floor(totalMinutes / 1440);
-      const remAfterDays = totalMinutes % 1440;
-      const cumHours = Math.floor(remAfterDays / 60);
-      const cumMinutes = remAfterDays % 60;
+      // Dizi ve Film ayrı kümülatif Gün / Saat / Dakika + Altta Toplam
+      const tvDHM = splitMinutesToDHM(tvMinutes);
+      const mvDHM = splitMinutesToDHM(movieMinutes);
+      const totDHM = splitMinutesToDHM(totalMinutes);
 
-      document.getElementById("cum-days").textContent = cumDays.toLocaleString("tr-TR");
-      document.getElementById("cum-hours").textContent = cumHours;
-      document.getElementById("cum-minutes").textContent = cumMinutes;
+      document.getElementById("tv-cum-days").textContent = tvDHM.days.toLocaleString("tr-TR");
+      document.getElementById("tv-cum-hours").textContent = tvDHM.hours;
+      document.getElementById("tv-cum-minutes").textContent = tvDHM.minutes;
+
+      document.getElementById("mv-cum-days").textContent = mvDHM.days.toLocaleString("tr-TR");
+      document.getElementById("mv-cum-hours").textContent = mvDHM.hours;
+      document.getElementById("mv-cum-minutes").textContent = mvDHM.minutes;
+
+      document.getElementById("cum-days").textContent = totDHM.days.toLocaleString("tr-TR");
+      document.getElementById("cum-hours").textContent = totDHM.hours;
+      document.getElementById("cum-minutes").textContent = totDHM.minutes;
       document.getElementById("time-total-badge").textContent = `${totalMinutes.toLocaleString("tr-TR")} dk`;
-      document.getElementById("time-tv-breakdown").textContent = `Diziler: ${Math.round(tvMinutes / 60).toLocaleString("tr-TR")} saat (${totalWatchedEp} bölüm)`;
-      document.getElementById("time-movie-breakdown").textContent = `Filmler: ${Math.round(movieMinutes / 60).toLocaleString("tr-TR")} saat (${movieDone} film)`;
 
       const rated = items.filter(i => (Number(i.rating) || 0) > 0);
       const avgRating = rated.length ? (rated.reduce((s, i) => s + Number(i.rating), 0) / rated.length).toFixed(1) : "0.0";
@@ -1929,32 +2123,34 @@
       document.getElementById("stat-avg-rating").textContent = `${avgRating} ★`;
       document.getElementById("stat-rated-sub").textContent = `${rated.length} puanlı yapım`;
 
-      const total = items.length;
-      const groups = [
-        { label: "Devam Eden Diziler", count: tvItems.filter(i => computeEffectiveStatus(i) === "watching").length, color: "bg-amber-500" },
-        { label: "Dizi İzleme Listesi", count: tvItems.filter(i => computeEffectiveStatus(i) === "watchlist").length, color: "bg-amber-400" },
-        { label: "Yeni Sezon Bekleyenler", count: tvItems.filter(i => computeEffectiveStatus(i) === "new_season").length, color: "bg-sky-500" },
-        { label: "Tamamlanan Diziler", count: tvDone, color: "bg-emerald-500" },
-        { label: "Bırakılan Diziler", count: tvItems.filter(i => computeEffectiveStatus(i) === "dropped").length, color: "bg-rose-500" },
-        { label: "Film İzleme Listesi", count: movieItems.filter(i => computeEffectiveStatus(i) === "watchlist").length, color: "bg-amber-500" },
-        { label: "İzlenen Filmler", count: movieDone, color: "bg-emerald-500" }
-      ];
+      // Dizi Donut Grafiği
+      renderDonutWidget({
+        chartElId: "tv-donut-chart",
+        legendElId: "tv-donut-legend",
+        badgeElId: "tv-donut-badge",
+        unitLabel: "Dizi",
+        segments: [
+          { label: "Devam Eden", count: tvItems.filter(i => computeEffectiveStatus(i) === "watching").length, hex: "#f59e0b" },
+          { label: "İzleme Listesi", count: tvItems.filter(i => computeEffectiveStatus(i) === "watchlist").length, hex: "#fb923c" },
+          { label: "Yeni Sezon", count: tvItems.filter(i => computeEffectiveStatus(i) === "new_season").length, hex: "#38bdf8" },
+          { label: "Tamamlanan", count: tvDone, hex: "#10b981" },
+          { label: "Bırakılan", count: tvItems.filter(i => computeEffectiveStatus(i) === "dropped").length, hex: "#f43f5e" }
+        ]
+      });
 
-      document.getElementById("stat-bars").innerHTML = groups.map(g => {
-        const pct = total ? Math.round((g.count / total) * 100) : 0;
-        return `
-          <div>
-            <div class="flex justify-between mb-1">
-              <span class="text-slate-300 font-medium">${g.label}</span>
-              <span class="text-slate-400">${g.count} (%${pct})</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-              <div class="h-full ${g.color}" style="width: ${pct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join("");
+      // Film Donut Grafiği
+      renderDonutWidget({
+        chartElId: "movie-donut-chart",
+        legendElId: "movie-donut-legend",
+        badgeElId: "movie-donut-badge",
+        unitLabel: "Film",
+        segments: [
+          { label: "İzleme Listesi", count: movieItems.filter(i => computeEffectiveStatus(i) === "watchlist").length, hex: "#f59e0b" },
+          { label: "İzlenen", count: movieDone, hex: "#10b981" }
+        ]
+      });
 
+      // En Çok İzlenen Kategoriler
       const genreCounts = {};
       items.forEach(i => {
         const isWatched = i.type === "movie"
@@ -1985,6 +2181,7 @@
           }).join("")
         : `<div class="text-slate-500">İzlediğin yapımlar arttıkça en çok tercih ettiğin kategoriler burada listelenir.</div>`;
 
+      // En Yüksek Puan Verdiklerim
       const topRated = [...rated].sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 6);
       document.getElementById("stat-top-list").innerHTML = topRated.length
         ? topRated.map(i => `
